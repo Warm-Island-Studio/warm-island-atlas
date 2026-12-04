@@ -1,1 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#1a201a"/><text x="32" y="45" font-size="36" text-anchor="middle">🏝</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#102218"/><stop offset="1" stop-color="#0a160f"/></linearGradient></defs>
+<rect width="64" height="64" rx="14" fill="url(#g)"/>
+<circle cx="43.8" cy="18.8" r="5.9" fill="#e8c87a"/>
+<ellipse cx="32" cy="46.6" rx="21.3" ry="6.6" fill="#f0e3c0"/>
+<path d="M31.3 47.5 C31.6 37.5 33 32.8 35.3 27.8" stroke="#b08454" stroke-width="3.3" fill="none" stroke-linecap="round"/>
+<g stroke="#68be80" stroke-width="2.8" fill="none" stroke-linecap="round">
+<path d="M35.3 27.8 Q28.5 20.6 18.8 24.7"/>
+<path d="M35.3 27.8 Q31.6 17.2 25.9 15"/>
+<path d="M35.3 27.8 Q35 16.6 35 12.8"/>
+<path d="M35.3 27.8 Q43.2 18.1 46.6 14.1"/>
+<path d="M35.3 27.8 Q45 22.5 52.8 20.6"/>
+</g>
+</svg>
