@@ -812,6 +812,7 @@ var syncToken=null, syncFileId=null, syncTokenClient=null, syncBusy=false, syncD
 function SL(zh,en){return LANG==='en'?en:zh;}
 function syncPayloadObj(){var now=new Date().toISOString();var schema='1';try{schema=localStorage.getItem('frSchemaVersion')||'1';}catch(e){}return {format:'FR-BACKUP',format_version:1,exported_at:now,claims:claims,candidates:getCands(),sync:{app:'warm-island-atlas',syncedAt:now,schema:schema}};}
 function syncHashOf(o){var s=JSON.stringify(o),h=5381;for(var i=0;i<s.length;i++){h=((h<<5)+h+s.charCodeAt(i))|0;}return 'h'+(h>>>0);}
+function syncFmtTime(iso){if(!iso)return '';var d=new Date(iso);if(isNaN(d.getTime()))return iso.slice(0,16).replace('T',' ');function p(n){return (n<10?'0':'')+n;}return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());}
 function syncDataHash(){return syncHashOf({claims:claims,candidates:getCands()});}
 function syncIsDirty(){try{var sh=localStorage.getItem('frSyncHash');if(!sh)return false;return sh!==syncDataHash();}catch(e){return false;}}
 function syncTotalOf(o){return ((o&&o.claims)?o.claims.length:0)+((o&&o.candidates)?o.candidates.length:0);}
@@ -827,7 +828,7 @@ function syncRender(){
   ['syncNowBtn','syncRestoreBtn','syncDiscBtn'].forEach(function(id){document.getElementById(id).classList.toggle('hidden',!syncToken);});
   var msg;
   if(!syncToken)msg=SL('未連接','Not connected');
-  else msg=SL('已連接 Google Drive','Connected to Google Drive')+(last?SL('・上次同步：',' · Last synced: ')+last.slice(0,16).replace('T',' '):SL('・尚未同步',' · Not synced yet'))+(dirty?SL('・有未同步的變更',' · Unsynced changes'):'');
+  else msg=SL('已連接 Google Drive','Connected to Google Drive')+(last?SL('・上次同步：',' · Last synced: ')+syncFmtTime(last):SL('・尚未同步',' · Not synced yet'))+(dirty?SL('・有未同步的變更',' · Unsynced changes'):'');
   if(st)st.textContent=msg;
   var chk=document.getElementById('syncAutoChk');if(chk){try{chk.checked=localStorage.getItem('frSyncAuto')==='1';}catch(e){}}
 }
@@ -949,8 +950,8 @@ function syncRestore(){
     var lc=claims.length,ld=getCands().length;
     var when=(cloud.sync&&cloud.sync.syncedAt)||cloud.exported_at||'';
     var msg=SL(
-      '雲端備份（'+when.slice(0,16).replace('T',' ')+'）：我的資源 '+cc+' 筆、待領取 '+cd+' 筆。\n本機目前：我的資源 '+lc+' 筆、待領取 '+ld+' 筆。\n還原將以雲端覆蓋本機；覆蓋前會先自動下載一份本機備份留底。確定還原？',
-      'Cloud backup ('+when.slice(0,16).replace('T',' ')+'): '+cc+' records, '+cd+' to-claim.\nLocal now: '+lc+' records, '+ld+' to-claim.\nRestore overwrites local data with the cloud copy; a local backup file will be downloaded first as a safeguard. Continue?');
+      '雲端備份（'+syncFmtTime(when)+'）：我的資源 '+cc+' 筆、待領取 '+cd+' 筆。\n本機目前：我的資源 '+lc+' 筆、待領取 '+ld+' 筆。\n還原將以雲端覆蓋本機；覆蓋前會先自動下載一份本機備份留底。確定還原？',
+      'Cloud backup ('+syncFmtTime(when)+'): '+cc+' records, '+cd+' to-claim.\nLocal now: '+lc+' records, '+ld+' to-claim.\nRestore overwrites local data with the cloud copy; a local backup file will be downloaded first as a safeguard. Continue?');
     if(!confirm(msg))return;
     var bk={format:'FR-BACKUP',format_version:1,exported_at:new Date().toISOString(),claims:claims,candidates:getCands()};
     download('free-resource-backup-before-restore.json',JSON.stringify(bk,null,2),'application/json');
