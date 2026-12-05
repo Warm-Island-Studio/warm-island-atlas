@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://atlas.warmisland.studio/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>
+  <url><loc>https://atlas.warmisland.studio/privacy.html</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://atlas.warmisland.studio/terms.html</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
 </urlset>
