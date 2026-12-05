@@ -131,7 +131,7 @@
 <header>
   <h1 data-i18n="暖島資源圖鑑">暖島資源圖鑑</h1>
   <div style="color:var(--gold);font-size:14px;margin-top:2px;" data-i18n="好資源，暖島都為您整理好了">好資源，暖島都為您整理好了</div>
-  <span class="demo-tag" data-i18n="原型標籤">v1.1・目錄 119 筆真實查證資料・個人層 100% 本地（免帳號）</span>
+  <span class="demo-tag" data-i18n="原型標籤">v1.2・目錄 119 筆真實查證資料・個人層 100% 本地（免帳號）</span>
   <button class="btn small" id="langBtn" onclick="toggleLang()" style="float:right">EN</button>
   <div class="themebar" style="float:right;margin-right:8px;"><span data-i18n="主題">主題</span>
     <button data-th="night" onclick="setTheme('night')" data-i18n="夜林">夜林</button>
@@ -203,7 +203,7 @@
 
 <!-- 台帳 -->
 <section id="led" class="hidden">
-  <div class="card" id="onboardCard" style="display:none"><h3 data-i18n="歡迎使用我的資源">歡迎使用「我的資源」</h3><p class="sub" data-i18n="引導步驟">三步驟：① 在「可用資源」挑想用的，點「加入我的資源」；② 到服務官網完成申請後，回來點「我已申請」；③ 之後這裡會幫你盯額度、到期與扣款風險。</p><p class="sub" data-i18n="引導本機">你的紀錄只存在這個瀏覽器，不會上傳；換裝置前記得匯出備份。</p><button class="btn small" onclick="show('cat')" data-i18n="去逛可用資源">去逛可用資源</button> <button class="btn small ghost" onclick="reseed()" data-i18n="載入示範資料">載入示範資料看範例</button></div>
+  <div class="card" id="onboardCard" style="display:none"><h3 data-i18n="歡迎使用我的資源">歡迎使用「我的資源」</h3><p class="sub" data-i18n="引導步驟">三步驟：① 在「可用資源」挑想用的，點「加入我的資源」；② 到服務官網完成申請後，回來點「我已申請」；③ 之後這裡會幫你盯額度、到期與扣款風險。</p><p class="sub" data-i18n="引導本機">你的紀錄只存在這個瀏覽器，不會上傳到我們的伺服器；換裝置前記得匯出備份，或連接你自己的 Google Drive 同步。</p><button class="btn small" onclick="show('cat')" data-i18n="去逛可用資源">去逛可用資源</button> <button class="btn small ghost" onclick="reseed()" data-i18n="載入示範資料">載入示範資料看範例</button></div>
   <div class="toolbar">
     <span class="sub" id="lastExportInfo"></span><br><button class="btn small gold" onclick="exportICS()" data-i18n="匯出 .ics 行事曆（到期／取消日）">匯出 .ics 行事曆（到期／取消日）</button>
     <button class="btn small" onclick="exportJSON()" data-i18n="匯出完整備份 JSON">匯出完整備份 JSON</button>
@@ -212,6 +212,17 @@
     <input type="file" id="importFile" accept=".json" class="hidden" onchange="importJSON(event)">
     <button class="btn small" onclick="reseed()" data-i18n="重載示範資料">重載示範資料</button>
     <button class="btn small" onclick="clearAll()" data-i18n="清空全部">清空全部</button>
+  </div>
+  <div class="card hidden" id="syncCard">
+    <h3><span data-i18n="雲端同步標題">雲端同步（你的 Google Drive）</span> <span id="syncDot" style="display:none;color:var(--gold);" title="unsynced">●</span></h3>
+    <p class="sub" data-i18n="雲端同步說明">備份會存到你自己 Google Drive 的隱藏應用程式資料夾，只有本頁能存取，我們看不到。本地仍是主儲存；換裝置時連接同一帳號即可還原。</p>
+    <div id="syncStatus" class="sub" style="margin:6px 0;"></div>
+    <button class="btn small gold" id="syncConnectBtn" onclick="syncConnect()" data-i18n="連接 Google Drive">連接 Google Drive</button>
+    <button class="btn small hidden" id="syncNowBtn" onclick="syncUpload(false)" data-i18n="立即同步">立即同步</button>
+    <button class="btn small hidden" id="syncRestoreBtn" onclick="syncRestore()" data-i18n="從雲端還原">從雲端還原</button>
+    <button class="btn small ghost hidden" id="syncDiscBtn" onclick="syncDisconnect()" data-i18n="中斷連接">中斷連接</button>
+    <label class="sub" style="display:block;margin-top:10px;"><input type="checkbox" id="syncAutoChk" onchange="syncAutoToggle(this)"> <span data-i18n="自動同步">自動同步（變更後自動上傳）</span></label>
+    <p class="sub" data-i18n="自動同步註">自動同步預設關閉。開啟後，本地變更會自動覆寫雲端備份；若本地資料誤失，雲端可能跟著被覆寫。自動模式只上傳、永不自動還原。</p>
   </div>
   <div class="card" style="overflow-x:auto;"><details class="mini-fold"><summary data-i18n="燈號與旗標說明">燈號與旗標說明</summary><div class="legend" id="legendLed"></div></details>
     <h3 id="candH" style="display:none"></h3><div id="candList"></div>
@@ -367,7 +378,7 @@ function seed(){
   S.forEach(function(c,i){c.id='c'+(i+1);if(!c.chargeConfirmed)c.chargeConfirmed='pending';});
   return S;
 }
-function save(){localStorage.setItem(KEY,JSON.stringify(claims));}
+function save(){localStorage.setItem(KEY,JSON.stringify(claims));try{syncNoteChange();}catch(e){}}
 function load(){
   try{var raw=localStorage.getItem(KEY);if(raw){claims=JSON.parse(raw);return;}}catch(e){}
   claims=[];save();
@@ -604,7 +615,7 @@ function exportICS(){
 var LANG=localStorage.getItem('frLang')||'zh';
 var CATN={zh:{'MODEL-API':'AI 對話與寫作','COMPUTE':'雲端運算','CI-CD':'程式開發','HOSTING':'架設網站','STORAGE-DB':'儲存與資料庫','VOICE':'語音生成','MEDIA-GEN':'圖片與影片生成','DEV-TOOL':'開發工具','PRODUCTIVITY':'辦公與生產力','OTHER':'其他'},en:{'MODEL-API':'AI Chat & Writing','COMPUTE':'Cloud Computing','CI-CD':'Coding & CI','HOSTING':'Web Hosting','STORAGE-DB':'Storage & Databases','VOICE':'Voice Generation','MEDIA-GEN':'Image & Video','DEV-TOOL':'Dev Tools','PRODUCTIVITY':'Productivity','OTHER':'Other'}};
 function catName(code){return (CATN[LANG]&&CATN[LANG][code])||code;}
-var EN={'暖島資源圖鑑':'Warm Island Resource Atlas','好資源，暖島都為您整理好了':'Good resources, gathered for you by Warm Island','原型標籤':'v1.1 · 119 verified entries · personal section 100% local (no account)','頁首說明':'Public atlas: the system scans, screens and catalogs good resources on a schedule — open it and see what you can use, mostly free, plus a few clearly-flagged high-value paid picks; scan output is published only after approval. Once you claim something, it goes to My Resources (100% local) for quota, expiry and risk tracking.','可用資源':'Available','我的總覽':'My Overview','台帳':'My Resources','我的資源':'My Resources','風險中心':'Risk Center','＋ 新增／編輯':'+ Add / Edit','本輪掃描（第一輪・真實數據）':'This scan (round 1 · real data)','核准來源':'Approved sources','抓到條目':'Items fetched','去重與剔除失效後':'After dedupe & dead-link removal','通過篩檢（資格／地區／風險）':'Passed screening (eligibility / region / risk)','本頁節錄展示':'Shown on this page (excerpt)','漏斗說明':'Coverage = the approved source list, not the whole web. Round 1 (2026-11-13): 56 source targets — 35 ok/partial, 3 need re-parse, 7 blocked, 11 unverified; cumulative published: 73 entries (tier-1 35 + tier-2 verified 20 + round-2 new 6 + RELEASE-004 new 1 + RELEASE-005 new 4 + RELEASE-008 new 7).','分類':'Category','只看不需綁卡':'No card required only','只看可商用':'Commercial use only','只看即將截止（7 天）':'Deadline within 7 days','搜尋':'Search','警示清單':'Alerts — act or watch (pinned → red → yellow → soonest)','時間軸（未來 30 天）':'Timeline (next 30 days)','本週行動摘要':'This week','風險中心':'Risk Center','匯出 .ics 行事曆（到期／取消日）':'Export .ics (expiry / cancel dates)','匯出完整備份 JSON':'Export full backup (JSON)','匯出 CSV':'Export CSV','匯入備份 JSON':'Import backup (JSON)','重載示範資料':'Reload demo data','清空全部':'Clear all','新增一筆資源':'Add a resource','儲存':'Save','取消編輯':'Cancel edit','名稱':'Name','用途 purpose':'Purpose','狀態':'Status','額度型態':'Quota type','總額度（席位型＝上限）':'Total quota (seats = cap)','剩餘（席位型＝使用中數）':'Remaining (seats = in use)','單位':'Unit','鎖定額度（綁卡才解鎖，不計入剩餘%）':'Locked quota (card unlock, excluded from %)','到期日':'Expiry date','重置':'Reset','下次重置日':'Next reset date','綁卡狀態':'Card status','自動續訂':'Auto-renew','扣款觸發':'Charge trigger','潛在扣款金額':'Potential charge','幣別':'Currency','扣款週期':'Charge period','最晚取消日':'Cancel-by date','預計扣款日':'Expected charge date','主力（計入備援單位）':'Primary (counts for backup units)','接手名稱':'Backup name','接手狀態':'Backup status','條款查證（幾天前）':'Terms verified (days ago)','用量更新（幾天前）':'Usage updated (days ago)','保活週期（天，無留空）':'Keepalive interval (days)','上次保活（幾天前）':'Last keepalive (days ago)','全部':'All','目前可用（節錄）':'Available now (excerpt)','本週新發現':'New this week','7 天內截止申請':'Deadline ≤ 7 days','不需綁卡':'No card needed','待查區（超過 30 天未驗證）':'To verify (not verified for 30+ days)','已結束（申請已截止）':'Ended (application closed)','待領取清單':'To claim','我已申請':'I applied','略過':'Skip','待領取':'To claim','已建立紀錄':'Record created','加入我的資源':'Add to My Resources','已加入（待領取）':'Added (to claim)','看官方頁':'Official page','待重新驗證':'Needs re-verification','預估扣款':'Est. charge','取消條件':'Cancel terms','待查證':'Unverified','無續訂扣款':'No renewal charge','可自行關閉續訂':'Self-serve renewal off','僅能取消訂閱':'Cancel subscription only','申請截止：剩':'Apply by: ',' 天':'d left','申請期限：長期開放':'Applications: open-ended','申請截止：日期待查證':'Deadline: not yet verified','已截止':'Closed','需綁卡':'Card required','綁卡未知':'Card: unknown','免費後自動續訂':'Auto-renews after free period','續訂未知':'Renewal unknown','商用':'Commercial','可':'Yes','不可':'No','未知':'Unknown','資格':'Eligibility','發現於':'Found ','驗證於':'verified ',' 天前':'d ago','沒有符合篩選的資源 — 放寬條件試試，或等下一輪掃描。':'No matches — loosen the filters or wait for the next scan.','上次匯出備份':'Last backup export','從未':'never','已逾 30 天未備份，建議匯出':'30+ days without a backup — export recommended','整體額度健康':'Overall quota health','現在可用率':'Usable now','紅燈':'Red','黃燈':'Yellow','綠燈':'Green','灰燈':'Grey','本期耗盡':'Used up (period)','尚未領取':'Not claimed yet','額度未標':'Quota unmarked','已到期':'Expired','30 天內到期':'Expires within 30 days','席位可用':'Seats available','等待重置，不亮紅燈':'Waiting for reset','額度耗盡':'Quota exhausted','剩餘 ≤10% 且 7 天內到期':'≤10% left & expires ≤7d','剩餘 ≤30%':'≤30% left','額度充足':'Plenty left','燈號':'Lamp','分類／用途':'Category / Purpose','剩餘':'Remaining','到期／重置':'Expiry / Reset','接手':'Backup','綁卡':'Card','自動續':'Renewal','條款查證':'Terms','用量更新':'Usage','編輯':'Edit','刪除':'Delete','確定曝險':'Confirmed exposure','待確認曝險':'Unconfirmed exposure','按量計費風險':'Usage-based billing risk','已扣款':'Charged','未扣款':'Not charged','無':'None','本週到期':'Expiring this week','本週最晚取消日':'Cancel-by this week','已過最晚取消日（置頂中）':'Past cancel-by (pinned)','待確認是否已扣款':'Confirm whether charged',' 筆':'','接手準備：':'Backup: ','目前沒有警示項目。':'No alerts right now.','30 天內無事件。':'No events within 30 days.','使用中':'Active','候選（未領取）':'Candidate','已結束':'Ended','消耗型':'Consumptive','並行上限型（席位）':'Concurrent cap (seats)','時間型':'Time-based','未標':'Unmarked','不重置':'No reset','每月重置':'Monthly reset','每年重置':'Yearly reset','未綁卡':'No card','已綁卡':'Card bound','已綁卡但已移除':'Bound, removed','有-已開啟':'Yes — on','有-已關閉':'Yes — off','轉訂閱自動續費':'Auto-renew subscription','超額按量計費':'Overage billing','兩者':'Both','月':'Monthly','年':'Yearly','一次':'Once','是':'Yes','否':'No','無接手':'No backup','僅記錄未評估':'Recorded only','已領取未驗證':'Claimed, unverified','已驗證可接手':'Verified backup','未綁':'No card','已綁':'Bound','已移除':'Removed','開啟':'On','已關閉':'Off','自動續':'Auto-renew','取消期限近':'Cancel-by near','資料過期':'Stale data','用量待更新':'Usage stale','需保活':'Keepalive','保活將到期':'Keepalive due','財務危急':'FINANCIAL RISK','待確認':'Needs check','關自動續':'Turn off renewal','先確認綁卡狀態':'Confirm card status','領接手':'Claim backup','確認結束':'Confirm ended','等重置／先用備援':'Wait reset / use backup','驗證接手（三項勾選）':'Verify backup (3 checks)','補驗證（條款）':'Re-verify terms','補用量快照':'Update usage','先用':'Use first','到期':'Expiry','最晚取消':'Cancel-by','預計扣款':'Charge','週期重置':'Reset','備援覆蓋率（主・L2 已領取）':'Backup coverage (main · L2)','綁卡曝險（確定・依幣別分組）':'Card exposure (confirmed, by currency)','單位個':'','單位條':'','頁尾說明':'v1.1: the catalog holds 119 verified entries (RELEASE-001–009 onward, kept current by scheduled scans); My Resources starts empty with an onboarding guide, demo data loads on demand. Personal records live in this browser localStorage and do not sync.','如：HeyGen Voice Turbo Free':'e.g. HeyGen Voice Turbo Free','如：tts、gpu-inference':'e.g. tts, gpu-inference','已儲存':'Saved','複製內容':'Copy','下載檔案':'Download file','關閉':'Close','詳情':'Details','部分查證原因':'Partially verified: ','掃描現況':'Scan status','最近異動':'Recent changes','回報錯誤／提報新資源':'Report an error / Suggest a resource','類型':'Type','資源名稱／網址':'Resource name / URL','回報錯誤':'Report an error','提報新資源':'Suggest a resource','其他建議':'Other suggestion','產生回報內容':'Compose report','回報說明':'Reports and suggestions are collected via a Tally form and emailed to the Warm Island inbox; required fields and URL format are validated by the form, with spam filtering. The form loads only when you click the button.','開啟回報表單':'Open the report form','關於圖鑑':'About this atlas','說明':'Details','燈號規則說明':'How the status lights work','燈號與旗標說明':'Lamp & flag legend','情境':'Use case','只看免費':'Free only','高CP・付費精選':'High-value paid pick','配音・語音':'Voice & TTS','生成圖片':'AI images','生成影片':'AI video','生成音樂':'AI music','設計・修圖':'Design & photo','影音處理':'Media tools','免費素材':'Free stock media','辦公・效率':'Office & productivity','學習・課程':'Learning & courses','架網站':'Web hosting','雲端運算':'Cloud compute','AI 模型・API':'AI models & APIs','資料庫・儲存':'Databases & storage','寫程式・開發':'Coding & dev tools','生活・查詢':'Life & lookup','主題':'Theme','夜林':'Night','奶油':'Cream','深海':'Ocean','抹茶':'Matcha','暖島工作室':'Warm Island Studio','工作室說明':'This atlas is maintained by Warm Island Studio. More works and news:','工作室首頁':'Studio homepage','工作室社群':'Studio community','奇妙合租日常':'Wonderful Cohabitation Days · 30-Day Chronicle','測試站':'test site','工作室註記':'The studio homepage is under construction (framework only); Cohabitation Days is on a test site for now — links will be updated when the official domain launches.','掃描說明':'Coverage = the approved source list, not the whole web; scan output is published only after approval. The catalog is monitored by a full sweep every 2 days and a light sweep daily; terms changes go through the pending-release gate.','排序':'Sort','預設':'Default','即將截止':'Deadline soonest','最近查證':'Recently verified','最近發現':'Recently found','名稱':'Name','服務':'Services','內容型':'Content','資格計畫':'Eligibility programs','來源清單':'Source list','來源組成':'Source mix','最近全掃':'Last full sweep','最近輕掃':'Last light sweep','目錄最後更新':'Catalog updated','固定網址':'Permanent link','說明提示':'Description (e.g. quota changed, link broken, or a resource and its free plan to suggest)','匯出內容':'Export','匯出說明':'The preview panel blocks automatic downloads, so exports are shown here first: copy the content, or use Download to save the file.','燈號說明':'Lamp legend','旗標說明':'Flags','本期耗盡說明':'Used up this period: resets next cycle (not red)','財務危急說明':'past cancel-by date and auto-charge is on — act now','待確認說明':'card or renewal status unknown','綁卡自動續說明':'card bound / auto-renew on','資料過期說明':'terms not verified for 30+ days','需保活說明':'needs periodic activity to stay alive','紅燈說明':'Red: exhausted / expired / ≤10% left near expiry','黃燈說明':'Yellow: ≤30% left or expires within 30 days','綠燈說明':'Green: plenty left','灰燈說明':'Grey: not claimed / unmarked / ended','燈號分佈':'Lamp distribution','未來30天到期':'Expiring within 30 days','紅燈：耗盡／到期／≤10%':'Red: exhausted / expired / ≤10%','黃燈：≤30% 或 30 天內到期':'Yellow: ≤30% or expires in 30d','綠燈：額度充足':'Green: plenty left','灰燈：未領取／未標／已結束':'Grey: not claimed / unmarked / ended','本期耗盡：等下期重置':'Used up: resets next cycle','已過取消日、會扣款':'past cancel-by, will charge','綁卡／續訂未知':'card / renewal unknown','已綁卡、續訂開':'card bound, renewal on','條款逾 30 天未查證':'terms stale 30d+','要定期活動保活':'needs periodic activity','部分查證':'Partially verified','授權':'License','授權依據':'License basis','需署名':'Attribution','需自架':'Self-hosting','待查':'Not yet verified','歡迎使用我的資源':'Welcome to My Resources','引導步驟':'Three steps: (1) pick a resource in Available and tap Add to My Resources; (2) apply on the official site, then come back and tap I applied; (3) this page then tracks quota, expiry and charge risk for you.','引導本機':'Your records live only in this browser and are never uploaded; export a backup before switching devices.','去逛可用資源':'Browse available resources','載入示範資料':'Load demo data','本期耗盡說明':'Used up this period: resets next cycle (not red)','旗標說明':'Flags','財務危急說明':'past cancel-by date and auto-charge is on — act now','待確認說明':'card or renewal status unknown','綁卡自動續說明':'card bound / auto-renew on','資料過期說明':'terms not verified for 30+ days','需保活說明':'needs periodic activity to stay alive'};
+var EN={'暖島資源圖鑑':'Warm Island Resource Atlas','好資源，暖島都為您整理好了':'Good resources, gathered for you by Warm Island','原型標籤':'v1.2 · 119 verified entries · personal section 100% local (no account)','頁首說明':'Public atlas: the system scans, screens and catalogs good resources on a schedule — open it and see what you can use, mostly free, plus a few clearly-flagged high-value paid picks; scan output is published only after approval. Once you claim something, it goes to My Resources (100% local) for quota, expiry and risk tracking.','可用資源':'Available','我的總覽':'My Overview','台帳':'My Resources','我的資源':'My Resources','風險中心':'Risk Center','＋ 新增／編輯':'+ Add / Edit','本輪掃描（第一輪・真實數據）':'This scan (round 1 · real data)','核准來源':'Approved sources','抓到條目':'Items fetched','去重與剔除失效後':'After dedupe & dead-link removal','通過篩檢（資格／地區／風險）':'Passed screening (eligibility / region / risk)','本頁節錄展示':'Shown on this page (excerpt)','漏斗說明':'Coverage = the approved source list, not the whole web. Round 1 (2026-11-13): 56 source targets — 35 ok/partial, 3 need re-parse, 7 blocked, 11 unverified; cumulative published: 73 entries (tier-1 35 + tier-2 verified 20 + round-2 new 6 + RELEASE-004 new 1 + RELEASE-005 new 4 + RELEASE-008 new 7).','分類':'Category','只看不需綁卡':'No card required only','只看可商用':'Commercial use only','只看即將截止（7 天）':'Deadline within 7 days','搜尋':'Search','警示清單':'Alerts — act or watch (pinned → red → yellow → soonest)','時間軸（未來 30 天）':'Timeline (next 30 days)','本週行動摘要':'This week','風險中心':'Risk Center','匯出 .ics 行事曆（到期／取消日）':'Export .ics (expiry / cancel dates)','匯出完整備份 JSON':'Export full backup (JSON)','匯出 CSV':'Export CSV','匯入備份 JSON':'Import backup (JSON)','重載示範資料':'Reload demo data','清空全部':'Clear all','雲端同步標題':'Cloud sync (your Google Drive)','雲端同步說明':'Backups are stored in a hidden app folder in your own Google Drive — only this page can access it, and we never see your data. Local storage stays primary; connect the same Google account on another device to restore.','自動同步':'Auto sync (upload on change)','自動同步註':'Auto sync is off by default. When on, local changes automatically overwrite the cloud backup; if local data is lost by mistake, the cloud copy may be overwritten too. Auto mode only uploads and never restores automatically.','連接 Google Drive':'Connect Google Drive','立即同步':'Sync now','從雲端還原':'Restore from cloud','中斷連接':'Disconnect','新增一筆資源':'Add a resource','儲存':'Save','取消編輯':'Cancel edit','名稱':'Name','用途 purpose':'Purpose','狀態':'Status','額度型態':'Quota type','總額度（席位型＝上限）':'Total quota (seats = cap)','剩餘（席位型＝使用中數）':'Remaining (seats = in use)','單位':'Unit','鎖定額度（綁卡才解鎖，不計入剩餘%）':'Locked quota (card unlock, excluded from %)','到期日':'Expiry date','重置':'Reset','下次重置日':'Next reset date','綁卡狀態':'Card status','自動續訂':'Auto-renew','扣款觸發':'Charge trigger','潛在扣款金額':'Potential charge','幣別':'Currency','扣款週期':'Charge period','最晚取消日':'Cancel-by date','預計扣款日':'Expected charge date','主力（計入備援單位）':'Primary (counts for backup units)','接手名稱':'Backup name','接手狀態':'Backup status','條款查證（幾天前）':'Terms verified (days ago)','用量更新（幾天前）':'Usage updated (days ago)','保活週期（天，無留空）':'Keepalive interval (days)','上次保活（幾天前）':'Last keepalive (days ago)','全部':'All','目前可用（節錄）':'Available now (excerpt)','本週新發現':'New this week','7 天內截止申請':'Deadline ≤ 7 days','不需綁卡':'No card needed','待查區（超過 30 天未驗證）':'To verify (not verified for 30+ days)','已結束（申請已截止）':'Ended (application closed)','待領取清單':'To claim','我已申請':'I applied','略過':'Skip','待領取':'To claim','已建立紀錄':'Record created','加入我的資源':'Add to My Resources','已加入（待領取）':'Added (to claim)','看官方頁':'Official page','待重新驗證':'Needs re-verification','預估扣款':'Est. charge','取消條件':'Cancel terms','待查證':'Unverified','無續訂扣款':'No renewal charge','可自行關閉續訂':'Self-serve renewal off','僅能取消訂閱':'Cancel subscription only','申請截止：剩':'Apply by: ',' 天':'d left','申請期限：長期開放':'Applications: open-ended','申請截止：日期待查證':'Deadline: not yet verified','已截止':'Closed','需綁卡':'Card required','綁卡未知':'Card: unknown','免費後自動續訂':'Auto-renews after free period','續訂未知':'Renewal unknown','商用':'Commercial','可':'Yes','不可':'No','未知':'Unknown','資格':'Eligibility','發現於':'Found ','驗證於':'verified ',' 天前':'d ago','沒有符合篩選的資源 — 放寬條件試試，或等下一輪掃描。':'No matches — loosen the filters or wait for the next scan.','上次匯出備份':'Last backup export','從未':'never','已逾 30 天未備份，建議匯出':'30+ days without a backup — export recommended','整體額度健康':'Overall quota health','現在可用率':'Usable now','紅燈':'Red','黃燈':'Yellow','綠燈':'Green','灰燈':'Grey','本期耗盡':'Used up (period)','尚未領取':'Not claimed yet','額度未標':'Quota unmarked','已到期':'Expired','30 天內到期':'Expires within 30 days','席位可用':'Seats available','等待重置，不亮紅燈':'Waiting for reset','額度耗盡':'Quota exhausted','剩餘 ≤10% 且 7 天內到期':'≤10% left & expires ≤7d','剩餘 ≤30%':'≤30% left','額度充足':'Plenty left','燈號':'Lamp','分類／用途':'Category / Purpose','剩餘':'Remaining','到期／重置':'Expiry / Reset','接手':'Backup','綁卡':'Card','自動續':'Renewal','條款查證':'Terms','用量更新':'Usage','編輯':'Edit','刪除':'Delete','確定曝險':'Confirmed exposure','待確認曝險':'Unconfirmed exposure','按量計費風險':'Usage-based billing risk','已扣款':'Charged','未扣款':'Not charged','無':'None','本週到期':'Expiring this week','本週最晚取消日':'Cancel-by this week','已過最晚取消日（置頂中）':'Past cancel-by (pinned)','待確認是否已扣款':'Confirm whether charged',' 筆':'','接手準備：':'Backup: ','目前沒有警示項目。':'No alerts right now.','30 天內無事件。':'No events within 30 days.','使用中':'Active','候選（未領取）':'Candidate','已結束':'Ended','消耗型':'Consumptive','並行上限型（席位）':'Concurrent cap (seats)','時間型':'Time-based','未標':'Unmarked','不重置':'No reset','每月重置':'Monthly reset','每年重置':'Yearly reset','未綁卡':'No card','已綁卡':'Card bound','已綁卡但已移除':'Bound, removed','有-已開啟':'Yes — on','有-已關閉':'Yes — off','轉訂閱自動續費':'Auto-renew subscription','超額按量計費':'Overage billing','兩者':'Both','月':'Monthly','年':'Yearly','一次':'Once','是':'Yes','否':'No','無接手':'No backup','僅記錄未評估':'Recorded only','已領取未驗證':'Claimed, unverified','已驗證可接手':'Verified backup','未綁':'No card','已綁':'Bound','已移除':'Removed','開啟':'On','已關閉':'Off','自動續':'Auto-renew','取消期限近':'Cancel-by near','資料過期':'Stale data','用量待更新':'Usage stale','需保活':'Keepalive','保活將到期':'Keepalive due','財務危急':'FINANCIAL RISK','待確認':'Needs check','關自動續':'Turn off renewal','先確認綁卡狀態':'Confirm card status','領接手':'Claim backup','確認結束':'Confirm ended','等重置／先用備援':'Wait reset / use backup','驗證接手（三項勾選）':'Verify backup (3 checks)','補驗證（條款）':'Re-verify terms','補用量快照':'Update usage','先用':'Use first','到期':'Expiry','最晚取消':'Cancel-by','預計扣款':'Charge','週期重置':'Reset','備援覆蓋率（主・L2 已領取）':'Backup coverage (main · L2)','綁卡曝險（確定・依幣別分組）':'Card exposure (confirmed, by currency)','單位個':'','單位條':'','頁尾說明':'v1.2: the catalog holds 119 verified entries (RELEASE-001–009 onward, kept current by scheduled scans); My Resources starts empty with an onboarding guide, demo data loads on demand. Personal records live in this browser localStorage and are never sent to our servers; you may optionally sync them to your own Google Drive.','如：HeyGen Voice Turbo Free':'e.g. HeyGen Voice Turbo Free','如：tts、gpu-inference':'e.g. tts, gpu-inference','已儲存':'Saved','複製內容':'Copy','下載檔案':'Download file','關閉':'Close','詳情':'Details','部分查證原因':'Partially verified: ','掃描現況':'Scan status','最近異動':'Recent changes','回報錯誤／提報新資源':'Report an error / Suggest a resource','類型':'Type','資源名稱／網址':'Resource name / URL','回報錯誤':'Report an error','提報新資源':'Suggest a resource','其他建議':'Other suggestion','產生回報內容':'Compose report','回報說明':'Reports and suggestions are collected via a Tally form and emailed to the Warm Island inbox; required fields and URL format are validated by the form, with spam filtering. The form loads only when you click the button.','開啟回報表單':'Open the report form','關於圖鑑':'About this atlas','說明':'Details','燈號規則說明':'How the status lights work','燈號與旗標說明':'Lamp & flag legend','情境':'Use case','只看免費':'Free only','高CP・付費精選':'High-value paid pick','配音・語音':'Voice & TTS','生成圖片':'AI images','生成影片':'AI video','生成音樂':'AI music','設計・修圖':'Design & photo','影音處理':'Media tools','免費素材':'Free stock media','辦公・效率':'Office & productivity','學習・課程':'Learning & courses','架網站':'Web hosting','雲端運算':'Cloud compute','AI 模型・API':'AI models & APIs','資料庫・儲存':'Databases & storage','寫程式・開發':'Coding & dev tools','生活・查詢':'Life & lookup','主題':'Theme','夜林':'Night','奶油':'Cream','深海':'Ocean','抹茶':'Matcha','暖島工作室':'Warm Island Studio','工作室說明':'This atlas is maintained by Warm Island Studio. More works and news:','工作室首頁':'Studio homepage','工作室社群':'Studio community','奇妙合租日常':'Wonderful Cohabitation Days · 30-Day Chronicle','測試站':'test site','工作室註記':'The studio homepage is under construction (framework only); Cohabitation Days is on a test site for now — links will be updated when the official domain launches.','掃描說明':'Coverage = the approved source list, not the whole web; scan output is published only after approval. The catalog is monitored by a full sweep every 2 days and a light sweep daily; terms changes go through the pending-release gate.','排序':'Sort','預設':'Default','即將截止':'Deadline soonest','最近查證':'Recently verified','最近發現':'Recently found','名稱':'Name','服務':'Services','內容型':'Content','資格計畫':'Eligibility programs','來源清單':'Source list','來源組成':'Source mix','最近全掃':'Last full sweep','最近輕掃':'Last light sweep','目錄最後更新':'Catalog updated','固定網址':'Permanent link','說明提示':'Description (e.g. quota changed, link broken, or a resource and its free plan to suggest)','匯出內容':'Export','匯出說明':'The preview panel blocks automatic downloads, so exports are shown here first: copy the content, or use Download to save the file.','燈號說明':'Lamp legend','旗標說明':'Flags','本期耗盡說明':'Used up this period: resets next cycle (not red)','財務危急說明':'past cancel-by date and auto-charge is on — act now','待確認說明':'card or renewal status unknown','綁卡自動續說明':'card bound / auto-renew on','資料過期說明':'terms not verified for 30+ days','需保活說明':'needs periodic activity to stay alive','紅燈說明':'Red: exhausted / expired / ≤10% left near expiry','黃燈說明':'Yellow: ≤30% left or expires within 30 days','綠燈說明':'Green: plenty left','灰燈說明':'Grey: not claimed / unmarked / ended','燈號分佈':'Lamp distribution','未來30天到期':'Expiring within 30 days','紅燈：耗盡／到期／≤10%':'Red: exhausted / expired / ≤10%','黃燈：≤30% 或 30 天內到期':'Yellow: ≤30% or expires in 30d','綠燈：額度充足':'Green: plenty left','灰燈：未領取／未標／已結束':'Grey: not claimed / unmarked / ended','本期耗盡：等下期重置':'Used up: resets next cycle','已過取消日、會扣款':'past cancel-by, will charge','綁卡／續訂未知':'card / renewal unknown','已綁卡、續訂開':'card bound, renewal on','條款逾 30 天未查證':'terms stale 30d+','要定期活動保活':'needs periodic activity','部分查證':'Partially verified','授權':'License','授權依據':'License basis','需署名':'Attribution','需自架':'Self-hosting','待查':'Not yet verified','歡迎使用我的資源':'Welcome to My Resources','引導步驟':'Three steps: (1) pick a resource in Available and tap Add to My Resources; (2) apply on the official site, then come back and tap I applied; (3) this page then tracks quota, expiry and charge risk for you.','引導本機':'Your records live only in this browser and are never uploaded to our servers; export a backup before switching devices, or connect your own Google Drive to sync.','去逛可用資源':'Browse available resources','載入示範資料':'Load demo data','本期耗盡說明':'Used up this period: resets next cycle (not red)','旗標說明':'Flags','財務危急說明':'past cancel-by date and auto-charge is on — act now','待確認說明':'card or renewal status unknown','綁卡自動續說明':'card bound / auto-renew on','資料過期說明':'terms not verified for 30+ days','需保活說明':'needs periodic activity to stay alive'};
 function T(zh){return LANG==='en'?(EN[zh]||zh):zh;}
 function applyI18n(){document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n');if(el.dataset.zh===undefined)el.dataset.zh=el.textContent;el.textContent=(LANG==='en'?(EN[k]||el.dataset.zh):el.dataset.zh);});document.querySelectorAll('[data-i18n-ph]').forEach(function(el){var k=el.getAttribute('data-i18n-ph');if(el.dataset.zhp===undefined)el.dataset.zhp=el.getAttribute('placeholder')||'';el.setAttribute('placeholder',LANG==='en'?(EN[k]||el.dataset.zhp):el.dataset.zhp);});document.getElementById('langBtn').textContent=LANG==='en'?'中文':'EN';fillCatSelects();}
 function showToast(msg){var d=document.getElementById('toast');if(!d)return;d.textContent=msg;d.style.display='block';setTimeout(function(){d.style.display='none';},2600);}
@@ -618,7 +629,7 @@ var offers=CATALOG_DATA.entries;
 offers.forEach(function(o){if(o.chargeAmt===undefined)o.chargeAmt=null;if(o.cancelNote===undefined)o.cancelNote='';if(o.renewControl===undefined)o.renewControl='unknown';});
 var CAND_KEY='frCandidatesV04';
 function getCands(){try{return JSON.parse(localStorage.getItem(CAND_KEY)||'[]');}catch(e){return[];}}
-function saveCands(c){localStorage.setItem(CAND_KEY,JSON.stringify(c));}
+function saveCands(c){localStorage.setItem(CAND_KEY,JSON.stringify(c));try{syncNoteChange();}catch(e){}}
 function candOf(id){var cs=getCands();for(var i=0;i<cs.length;i++)if(cs[i].offerId===id)return cs[i];return null;}
 function cardTxt(v){return v==='no'?'<span style="color:var(--green);">'+T('不需綁卡')+'</span>':v==='yes'?'<span style="color:#ff9a8a;">'+T('需綁卡')+'</span>':'<span style="color:var(--gold);">'+T('綁卡未知')+'</span>';}
 function isExpired(o){return o.deadline!==null&&o.deadline<0;}
@@ -793,6 +804,182 @@ load();applyI18n();render();renderCatalog();
   </div>
 </div>
 <div id="toast" style="display:none;position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#2c3a2e;color:#e8f5e9;border:1px solid var(--gold);padding:10px 18px;border-radius:10px;z-index:99;font-size:14px;"></div>
+<script>
+/* DS-SYNC-001 使用者自有 Google Drive 同步（appDataFolder，純前端） */
+var SYNC_CLIENT_ID=''; /* 待填：工作室 Google Cloud OAuth client ID（公開識別碼） */
+var SYNC_FILE_NAME='warm-island-atlas-backup.json';
+var syncToken=null, syncFileId=null, syncTokenClient=null, syncBusy=false, syncDebounce=null;
+function SL(zh,en){return LANG==='en'?en:zh;}
+function syncPayloadObj(){var now=new Date().toISOString();var schema='1';try{schema=localStorage.getItem('frSchemaVersion')||'1';}catch(e){}return {format:'FR-BACKUP',format_version:1,exported_at:now,claims:claims,candidates:getCands(),sync:{app:'warm-island-atlas',syncedAt:now,schema:schema}};}
+function syncHashOf(o){var s=JSON.stringify(o),h=5381;for(var i=0;i<s.length;i++){h=((h<<5)+h+s.charCodeAt(i))|0;}return 'h'+(h>>>0);}
+function syncDataHash(){return syncHashOf({claims:claims,candidates:getCands()});}
+function syncIsDirty(){try{var sh=localStorage.getItem('frSyncHash');if(!sh)return false;return sh!==syncDataHash();}catch(e){return false;}}
+function syncTotalOf(o){return ((o&&o.claims)?o.claims.length:0)+((o&&o.candidates)?o.candidates.length:0);}
+function syncRender(){
+  var card=document.getElementById('syncCard');if(!card)return;
+  if(!SYNC_CLIENT_ID){card.classList.add('hidden');return;}
+  card.classList.remove('hidden');
+  var st=document.getElementById('syncStatus'),dot=document.getElementById('syncDot');
+  var last=null;try{last=localStorage.getItem('frSyncLast');}catch(e){}
+  var dirty=syncIsDirty();
+  if(dot)dot.style.display=dirty?'inline':'none';
+  document.getElementById('syncConnectBtn').classList.toggle('hidden',!!syncToken);
+  ['syncNowBtn','syncRestoreBtn','syncDiscBtn'].forEach(function(id){document.getElementById(id).classList.toggle('hidden',!syncToken);});
+  var msg;
+  if(!syncToken)msg=SL('未連接','Not connected');
+  else msg=SL('已連接 Google Drive','Connected to Google Drive')+(last?SL('・上次同步：',' · Last synced: ')+last.slice(0,16).replace('T',' '):SL('・尚未同步',' · Not synced yet'))+(dirty?SL('・有未同步的變更',' · Unsynced changes'):'');
+  if(st)st.textContent=msg;
+  var chk=document.getElementById('syncAutoChk');if(chk){try{chk.checked=localStorage.getItem('frSyncAuto')==='1';}catch(e){}}
+}
+function syncNoteChange(){
+  if(!SYNC_CLIENT_ID)return;
+  syncRender();
+  try{
+    if(localStorage.getItem('frSyncAuto')==='1'&&syncToken&&syncIsDirty()){
+      clearTimeout(syncDebounce);
+      syncDebounce=setTimeout(function(){syncUpload(true);},10000);
+    }
+  }catch(e){}
+}
+function syncEnsureGIS(cb){
+  if(window.google&&google.accounts&&google.accounts.oauth2){cb();return;}
+  var s=document.createElement('script');
+  s.src='https://accounts.google.com/gsi/client';
+  s.onload=cb;
+  s.onerror=function(){showToast(SL('無法載入 Google 登入元件','Could not load the Google sign-in component'));};
+  document.head.appendChild(s);
+}
+function syncConnect(){
+  if(syncBusy)return;
+  syncEnsureGIS(function(){
+    if(!syncTokenClient){
+      syncTokenClient=google.accounts.oauth2.initTokenClient({
+        client_id:SYNC_CLIENT_ID,
+        scope:'https://www.googleapis.com/auth/drive.appdata',
+        callback:function(resp){
+          if(resp&&resp.access_token){syncToken=resp.access_token;syncRender();showToast(SL('已連接 Google Drive','Connected to Google Drive'));}
+          else showToast(SL('連接未完成','Connection not completed'));
+        }
+      });
+    }
+    syncTokenClient.requestAccessToken({prompt:''});
+  });
+}
+function syncDisconnect(){
+  if(syncToken&&window.google&&google.accounts&&google.accounts.oauth2){try{google.accounts.oauth2.revoke(syncToken,function(){});}catch(e){}}
+  syncToken=null;syncFileId=null;syncRender();
+  showToast(SL('已中斷連接','Disconnected'));
+}
+function syncHeaders(){return {'Authorization':'Bearer '+syncToken};}
+function syncApi(url,opts){
+  return fetch(url,opts).then(function(r){
+    if(r.status===401){syncToken=null;syncFileId=null;syncRender();throw new Error('auth expired');}
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    return r;
+  });
+}
+function syncFindFile(){
+  if(syncFileId)return Promise.resolve(syncFileId);
+  var q=encodeURIComponent("name='"+SYNC_FILE_NAME+"'");
+  return syncApi('https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&fields=files(id,name,modifiedTime)&q='+q,{headers:syncHeaders()})
+    .then(function(r){return r.json();})
+    .then(function(j){if(j.files&&j.files.length)syncFileId=j.files[0].id;return syncFileId;});
+}
+function syncDoUpload(body){
+  return syncFindFile().then(function(fid){
+    if(fid){
+      return syncApi('https://www.googleapis.com/upload/drive/v3/files/'+fid+'?uploadType=media',{method:'PATCH',headers:{'Authorization':'Bearer '+syncToken,'Content-Type':'application/json'},body:body});
+    }
+    var form=new FormData();
+    form.append('metadata',new Blob([JSON.stringify({name:SYNC_FILE_NAME,parents:['appDataFolder']})],{type:'application/json'}));
+    form.append('file',new Blob([body],{type:'application/json'}));
+    return syncApi('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id',{method:'POST',headers:syncHeaders(),body:form})
+      .then(function(r){return r.json();})
+      .then(function(j){if(j&&j.id)syncFileId=j.id;return j;});
+  });
+}
+function syncUpload(isAuto){
+  if(!syncToken||syncBusy)return;
+  syncBusy=true;
+  var payload=syncPayloadObj();
+  var body=JSON.stringify(payload,null,2);
+  var localTotal=syncTotalOf(payload);
+  var chain;
+  if(isAuto){
+    chain=syncFindFile().then(function(fid){
+      if(!fid)return 'go';
+      return syncApi('https://www.googleapis.com/drive/v3/files/'+fid+'?alt=media',{headers:syncHeaders()})
+        .then(function(r){return r.json();})
+        .then(function(cloud){
+          var ct=syncTotalOf(cloud||{});
+          if((localTotal===0&&ct>0)||(ct>0&&localTotal<ct*0.5))return 'blocked';
+          return 'go';
+        }).catch(function(){return 'go';});
+    }).then(function(decision){
+      if(decision==='blocked'){
+        showToast(SL('自動同步已暫停：本機資料大幅減少，請手動確認後再同步','Auto sync paused: local data shrank sharply — review and sync manually'));
+        return 'blocked';
+      }
+      return syncDoUpload(body);
+    });
+  }else{
+    chain=syncDoUpload(body);
+  }
+  chain.then(function(res){
+    if(res!=='blocked'){
+      try{localStorage.setItem('frSyncHash',syncDataHash());localStorage.setItem('frSyncLast',payload.sync.syncedAt);}catch(e){}
+      showToast(SL('同步完成','Sync complete'));
+    }
+  }).catch(function(e){
+    showToast(SL('同步失敗','Sync failed'));
+  }).finally(function(){syncBusy=false;syncRender();});
+}
+function syncRestore(){
+  if(!syncToken||syncBusy)return;
+  syncBusy=true;
+  syncFindFile().then(function(fid){
+    if(!fid){showToast(SL('雲端尚無備份','No cloud backup yet'));return null;}
+    return syncApi('https://www.googleapis.com/drive/v3/files/'+fid+'?alt=media',{headers:syncHeaders()})
+      .then(function(r){return r.json();});
+  }).then(function(cloud){
+    if(!cloud)return;
+    if(cloud.format!=='FR-BACKUP'){showToast(SL('雲端備份格式不正確','Cloud backup format is invalid'));return;}
+    var cc=Array.isArray(cloud.claims)?cloud.claims.length:0;
+    var cd=Array.isArray(cloud.candidates)?cloud.candidates.length:0;
+    var lc=claims.length,ld=getCands().length;
+    var when=(cloud.sync&&cloud.sync.syncedAt)||cloud.exported_at||'';
+    var msg=SL(
+      '雲端備份（'+when.slice(0,16).replace('T',' ')+'）：我的資源 '+cc+' 筆、待領取 '+cd+' 筆。\n本機目前：我的資源 '+lc+' 筆、待領取 '+ld+' 筆。\n還原將以雲端覆蓋本機；覆蓋前會先自動下載一份本機備份留底。確定還原？',
+      'Cloud backup ('+when.slice(0,16).replace('T',' ')+'): '+cc+' records, '+cd+' to-claim.\nLocal now: '+lc+' records, '+ld+' to-claim.\nRestore overwrites local data with the cloud copy; a local backup file will be downloaded first as a safeguard. Continue?');
+    if(!confirm(msg))return;
+    var bk={format:'FR-BACKUP',format_version:1,exported_at:new Date().toISOString(),claims:claims,candidates:getCands()};
+    download('free-resource-backup-before-restore.json',JSON.stringify(bk,null,2),'application/json');
+    claims=Array.isArray(cloud.claims)?cloud.claims:[];
+    saveCands(Array.isArray(cloud.candidates)?cloud.candidates:[]);
+    save();render();renderCatalog();
+    try{localStorage.setItem('frSyncHash',syncDataHash());if(when)localStorage.setItem('frSyncLast',when);}catch(e){}
+    showToast(SL('還原完成','Restore complete'));
+  }).catch(function(e){
+    showToast(SL('還原失敗','Restore failed'));
+  }).finally(function(){syncBusy=false;syncRender();});
+}
+function syncAutoToggle(chk){
+  if(chk.checked){
+    var ok=confirm(SL(
+      '開啟自動同步？\n\n自動同步會在你修改資料後，自動覆寫雲端備份。若本地資料因誤操作遺失或被清空，雲端備份可能跟著被覆寫。\n自動模式只會上傳，永遠不會自動還原覆蓋本機；本地資料突然大幅減少時會自動暫停並提醒你。',
+      'Turn on auto sync?\n\nAuto sync automatically overwrites the cloud backup after you change data. If local data is lost or cleared by mistake, the cloud backup may be overwritten too.\nAuto mode only uploads and never restores over local data automatically; it pauses and warns you if local data suddenly shrinks.'));
+    if(!ok){chk.checked=false;return;}
+    try{localStorage.setItem('frSyncAuto','1');}catch(e){}
+    showToast(SL('自動同步已開啟','Auto sync on'));
+    if(syncToken&&syncIsDirty())syncUpload(true);
+  }else{
+    try{localStorage.setItem('frSyncAuto','0');}catch(e){}
+    showToast(SL('自動同步已關閉','Auto sync off'));
+  }
+}
+window.addEventListener('load',function(){setTimeout(syncRender,120);});
+</script>
+
 <script>window.addEventListener('load',function(){var m=location.hash.match(/#resource-(r\d+)/);if(m)setTimeout(function(){openDetail(m[1]);},60);});</script>
 </body>
 </html>
