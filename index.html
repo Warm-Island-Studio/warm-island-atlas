@@ -125,13 +125,50 @@
   .expbar{height:8px;background:#2a2f2a;border-radius:4px;min-width:90px;}
   .expbar i{display:block;height:100%;border-radius:4px;}
   .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--muted);margin:8px 0;}
+
+  .tab-badge{display:inline-block;min-width:20px;text-align:center;background:#e05d4f;color:#fff;border-radius:10px;padding:0 6px;font-size:12px;font-weight:700;line-height:20px;vertical-align:2px;}
+  .quickchips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;}
+  .qchip{flex:1 1 140px;background:var(--panel);color:var(--text);border:1.5px solid var(--line);border-radius:12px;padding:14px 10px;font-size:16px;font-weight:700;cursor:pointer;}
+  .qchip.on{border-color:var(--gold);color:var(--gold);background:var(--panel2);}
+  .verdict{font-size:13.5px;margin-top:8px;line-height:1.6;color:var(--text);font-weight:600;}
+  .ftbadge{display:inline-block;font-size:11px;border-radius:5px;padding:1px 8px;margin-left:6px;border:1px solid var(--line);background:var(--chip);color:var(--text);vertical-align:2px;}
+  .ft-paid{color:var(--gold);border-color:var(--gold);}
+  .ft-trial{color:#ff9a8a;border-color:#6e2a20;}
+  .ft-recurring{color:var(--amber);border-color:var(--amber);}
+  .ft-onetime{color:var(--muted);}
+  .ft-longterm{color:var(--green);border-color:var(--green);}
+  .cardbtns{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;}
+  .claimrow{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:var(--panel2);}
+  .claimrow .cr-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:6px;}
+  .claimrow .cr-name{font-weight:700;font-size:15px;}
+  .claimrow .cr-meta{color:var(--muted);font-size:12.5px;margin-top:3px;line-height:1.6;}
+  .cdchip{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:2px 9px;border:1px solid var(--line);}
+  .cd-soon{color:#ff9a8a;border-color:#6e2a20;}
+  .cd-near{color:var(--amber);border-color:var(--amber);}
+  .cd-ok{color:var(--green);border-color:var(--green);}
+  .cr-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+  .renewbox{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+  .cal-ev{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px;background:var(--panel2);}
+  .cal-ev-t{font-weight:700;margin-bottom:8px;}
+  .cal-opts{display:flex;gap:8px;flex-wrap:wrap;}
+  .cal-opts a.btn{text-decoration:none;}
+  @media (max-width:760px){.cal-opts .btn{flex:1 1 auto;text-align:center;}}
+  .qr-opt{display:block;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:6px 0;cursor:pointer;font-size:14px;}
+  .qr-opt input{margin-right:8px;}
+  .qr-chip{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:8px;padding:7px 13px;font-size:13px;cursor:pointer;}
+  .qr-chip.on{border-color:var(--gold);color:var(--gold);font-weight:700;}
+  .qr-field{margin:10px 0;}
+  .qr-field label{font-size:12px;color:var(--muted);display:block;margin-bottom:4px;}
+  .qr-field input,.qr-field select{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:7px;color:var(--text);padding:8px 10px;font-size:14px;}
+  .modalbox{background:var(--panel);border:1px solid #3a4438;border-radius:12px;padding:16px;width:min(680px,92vw);max-height:88vh;overflow:auto;}
+  @media (max-width:760px){.qchip{flex:1 1 100px;font-size:15px;padding:12px 6px;}.cr-actions .btn{flex:1 1 auto;}}
 </style>
 </head>
 <body>
 <header>
   <h1 data-i18n="暖島資源圖鑑">暖島資源圖鑑</h1>
   <div style="color:var(--gold);font-size:14px;margin-top:2px;" data-i18n="好資源，暖島都為您整理好了">好資源，暖島都為您整理好了</div>
-  <span class="demo-tag" data-i18n="原型標籤">v1.2・目錄 146 筆真實查證資料・個人層 100% 本地（免帳號）</span>
+  <span class="demo-tag" data-i18n="原型標籤">v1.3・目錄 146 筆真實查證資料・個人層 100% 本地（免帳號）</span>
   <button class="btn small" id="langBtn" onclick="toggleLang()" style="float:right">EN</button>
   <div class="themebar" style="float:right;margin-right:8px;"><span data-i18n="主題">主題</span>
     <button data-th="night" onclick="setTheme('night')" data-i18n="夜林">夜林</button>
@@ -143,16 +180,78 @@
 <details class="mini-fold"><summary data-i18n="關於圖鑑">關於圖鑑</summary><p class="sub" data-i18n="頁首說明">公開圖鑑：系統定期自動搜尋 → 篩檢 → 分類 → 目錄，打開就知道現在有什麼好資源可以用——以免費為主，另精選少數高 CP 值付費資源並明確標示；掃描產出經核准才發布。領取後才進「我的資源」（100% 本地），管理用量、到期與風險。</p></details>
 
 <nav class="tabs">
-  <button class="active" data-t="cat" onclick="show('cat')" data-i18n="可用資源">可用資源</button>
-  <button data-t="ov" onclick="show('ov')" data-i18n="我的總覽">我的總覽</button>
+  <button class="active" data-t="cat" onclick="show('cat')" data-i18n="探索資源">探索資源</button>
   <button data-t="led" onclick="show('led')" data-i18n="我的資源">我的資源</button>
-  <button data-t="risk" onclick="show('risk')" data-i18n="風險中心">風險中心</button>
-  <button data-t="add" onclick="show('add')" data-i18n="＋ 新增／編輯">＋ 新增／編輯</button>
+  <button data-t="todo" onclick="show('todo')"><span data-i18n="待辦提醒">待辦提醒</span> <span id="todoBadge" class="tab-badge" style="display:none">0</span></button>
+  <button data-t="adv" onclick="show('adv')" data-i18n="設定・進階">設定・進階</button>
+  <button onclick="openQuickAdd()" style="border-color:var(--gold);color:var(--gold);font-weight:700;" data-i18n="＋ 快速新增">＋ 快速新增</button>
 </nav>
 
 
 <!-- 可用資源目錄（探索優先首頁） -->
 <section id="cat">
+  <div id="visitBanner" class="card" style="display:none;border-color:var(--gold);"></div>
+  <div class="quickchips">
+    <button id="chipNoCard" class="qchip" onclick="toggleChip('q_nocard','chipNoCard')" data-i18n="不用綁卡">不用綁卡</button>
+    <button id="chipComm" class="qchip" onclick="toggleChip('q_comm','chipComm')" data-i18n="可商用">可商用</button>
+    <button id="chipFree" class="qchip" onclick="toggleChip('q_freeonly','chipFree')" data-i18n="只看免費">只看免費</button>
+  </div>
+  <div class="stat-row" id="catStats"></div>
+  <details class="card" style="padding:0;"><summary style="padding:12px 16px;cursor:pointer;font-weight:700;" data-i18n="進階篩選">進階篩選</summary>
+  <div class="filters" style="border:none;margin:0;border-radius:0;">
+    <label><span data-i18n="情境">情境</span> <select id="q_tag" onchange="renderCatalog()">
+      <option value="" data-i18n="全部">全部</option><option value="voice" data-i18n="配音・語音">配音・語音</option><option value="image" data-i18n="生成圖片">生成圖片</option><option value="video" data-i18n="生成影片">生成影片</option><option value="music" data-i18n="生成音樂">生成音樂</option><option value="design" data-i18n="設計・修圖">設計・修圖</option><option value="media" data-i18n="影音處理">影音處理</option><option value="stock" data-i18n="免費素材">免費素材</option><option value="office" data-i18n="辦公・效率">辦公・效率</option><option value="learn" data-i18n="學習・課程">學習・課程</option><option value="hosting" data-i18n="架網站">架網站</option><option value="cloud" data-i18n="雲端運算">雲端運算</option><option value="ai" data-i18n="AI 模型・API">AI 模型・API</option><option value="data" data-i18n="資料庫・儲存">資料庫・儲存</option><option value="dev" data-i18n="寫程式・開發">寫程式・開發</option><option value="life" data-i18n="生活・查詢">生活・查詢</option>
+    </select></label>
+    <label><span data-i18n="分類">分類</span> <select id="q_cat" onchange="renderCatalog()">
+      <option value="" data-i18n="全部">全部</option><option data-i18n="MODEL-API">MODEL-API</option><option data-i18n="COMPUTE">COMPUTE</option><option data-i18n="CI-CD">CI-CD</option><option data-i18n="HOSTING">HOSTING</option><option data-i18n="STORAGE-DB">STORAGE-DB</option><option data-i18n="VOICE">VOICE</option><option data-i18n="MEDIA-GEN">MEDIA-GEN</option><option data-i18n="DEV-TOOL">DEV-TOOL</option><option data-i18n="PRODUCTIVITY">PRODUCTIVITY</option><option data-i18n="OTHER">OTHER</option>
+    </select></label>
+    <label><input type="checkbox" id="q_freeonly" onchange="renderCatalog()"> <span data-i18n="只看免費">只看免費</span></label>
+    <label><input type="checkbox" id="q_nocard" onchange="renderCatalog()"> <span data-i18n="只看不需綁卡">只看不需綁卡</span></label>
+    <label><input type="checkbox" id="q_comm" onchange="renderCatalog()"> <span data-i18n="只看可商用">只看可商用</span></label>
+    <label><span data-i18n="排序">排序</span> <select id="q_sort" onchange="renderCatalog()"><option value="" data-i18n="預設">預設</option><option value="verified" data-i18n="最近查證">最近查證</option><option value="newest" data-i18n="最近發現">最近發現</option><option value="name" data-i18n="名稱">名稱</option></select></label>
+    <label><span data-i18n="類型">類型</span> <select id="q_kind" onchange="renderCatalog()"><option value="" data-i18n="全部">全部</option><option value="service" data-i18n="服務">服務</option><option value="content" data-i18n="內容型">內容型</option><option value="eligibility" data-i18n="資格計畫">資格計畫</option></select></label>
+    <label><span data-i18n="搜尋">搜尋</span> <input type="text" id="q_text" oninput="renderCatalog()"></label>
+  </div>
+  </details>
+  <div class="offers" id="offers"></div>
+  <h3 id="staleH" style="display:none"></h3><div class="offers" id="staleOffers"></div>
+  <h3 id="expH" style="display:none"></h3><div class="offers" id="expOffers"></div>
+</section>
+
+<!-- 我的資源 -->
+<section id="led" class="hidden">
+  <div class="card" id="onboardCard" style="display:none"><h3 data-i18n="歡迎使用我的資源">歡迎使用「我的資源」</h3><p class="sub" data-i18n="引導步驟">三步驟：① 在「探索資源」挑想用的，點「前往申請」到官網申請；② 回來點「快速登記」，有資料就自動帶入；③ 之後這裡會幫你盯額度、到期與扣款風險。</p><p class="sub" data-i18n="引導本機">你的紀錄只存在這個瀏覽器，不會上傳到我們的伺服器；換裝置前記得匯出備份，或連接你自己的 Google Drive 同步。</p><button class="btn small" onclick="show('cat')" data-i18n="去逛可用資源">去探索資源</button> <button class="btn small ghost" onclick="reseed()" data-i18n="載入示範資料">載入示範資料看範例</button></div>
+  <h2 data-i18n="近期需要處理">近期需要處理</h2>
+  <div id="soonList"></div>
+  <div class="card">
+    <h3 id="candH" style="display:none"></h3><div id="candList"></div>
+    <div id="ledgerList"></div>
+  </div>
+  <details class="card">
+    <summary data-i18n="進階統計">進階統計（健康度・覆蓋率・燈號）</summary>
+    <div class="gauges" id="gauges"></div>
+    <div class="viz" id="viz"></div>
+    <div class="lights" id="lights"></div>
+    <div class="cols">
+      <div class="card"><h3 data-i18n="時間軸（未來 30 天）">時間軸（未來 30 天）</h3><div id="timeline"></div></div>
+      <div class="card"><h3 data-i18n="本週行動摘要">本週行動摘要</h3><div id="weeksum"></div></div>
+    </div>
+    <details class="mini-fold"><summary data-i18n="燈號與旗標說明">燈號與旗標說明</summary><div class="legend" id="legendOv"></div></details>
+  </details>
+  <p class="sub">批次操作僅有匯出與人工檢視類動作 — 系統不存在批次標記已驗證、自動申請、自動綁卡、自動付款的路徑（規格 §14 驗收第 6 項）。</p>
+</section>
+
+<!-- 待辦提醒 -->
+<section id="todo" class="hidden">
+  <h2 data-i18n="待辦提醒">待辦提醒</h2>
+  <p class="sub" data-i18n="待辦說明">站內提醒只在你打開本頁時看得到；關閉網站後要靠行事曆提醒 — 登記完成時可直接「加進行事曆」，或在「設定・進階」整批匯出。</p>
+  <div id="alerts"></div>
+  <div class="card"><h3 data-i18n="扣款風險">扣款風險</h3><div id="riskCenter"></div></div>
+</section>
+
+<!-- 設定・進階 -->
+<section id="adv" class="hidden">
+  <h2 data-i18n="設定・進階">設定・進階</h2>
   <details class="card">
     <summary data-i18n="掃描現況">掃描現況</summary>
     <div id="scanStatus"></div>
@@ -167,51 +266,19 @@
     <div style="margin-top:2px;"><button class="btn gold" style="color:var(--gold);" onclick="openReport()" data-i18n="開啟回報表單">開啟回報表單</button></div>
     <details class="mini-fold"><summary data-i18n="說明">說明</summary><p class="sub" data-i18n="回報說明">回報與提報由 Tally 表單收件：送出後會寄到暖島工作信箱；必填與網址格式由表單端驗證，並有 spam 過濾。表單只在你點按鈕時載入，不常駐本站。</p></details>
   </div>
-  <div class="stat-row" id="catStats"></div>
-  <div class="filters">
-    <label><span data-i18n="情境">情境</span> <select id="q_tag" onchange="renderCatalog()">
-      <option value="" data-i18n="全部">全部</option><option value="voice" data-i18n="配音・語音">配音・語音</option><option value="image" data-i18n="生成圖片">生成圖片</option><option value="video" data-i18n="生成影片">生成影片</option><option value="music" data-i18n="生成音樂">生成音樂</option><option value="design" data-i18n="設計・修圖">設計・修圖</option><option value="media" data-i18n="影音處理">影音處理</option><option value="stock" data-i18n="免費素材">免費素材</option><option value="office" data-i18n="辦公・效率">辦公・效率</option><option value="learn" data-i18n="學習・課程">學習・課程</option><option value="hosting" data-i18n="架網站">架網站</option><option value="cloud" data-i18n="雲端運算">雲端運算</option><option value="ai" data-i18n="AI 模型・API">AI 模型・API</option><option value="data" data-i18n="資料庫・儲存">資料庫・儲存</option><option value="dev" data-i18n="寫程式・開發">寫程式・開發</option><option value="life" data-i18n="生活・查詢">生活・查詢</option>
-    </select></label>
-    <label><span data-i18n="分類">分類</span> <select id="q_cat" onchange="renderCatalog()">
-      <option value="" data-i18n="全部">全部</option><option data-i18n="MODEL-API">MODEL-API</option><option data-i18n="COMPUTE">COMPUTE</option><option data-i18n="CI-CD">CI-CD</option><option data-i18n="HOSTING">HOSTING</option><option data-i18n="STORAGE-DB">STORAGE-DB</option><option data-i18n="VOICE">VOICE</option><option data-i18n="MEDIA-GEN">MEDIA-GEN</option><option data-i18n="DEV-TOOL">DEV-TOOL</option><option data-i18n="PRODUCTIVITY">PRODUCTIVITY</option><option data-i18n="OTHER">OTHER</option>
-    </select></label>
-    <label><input type="checkbox" id="q_freeonly" onchange="renderCatalog()"> <span data-i18n="只看免費">只看免費</span></label>
-    <label><input type="checkbox" id="q_nocard" onchange="renderCatalog()"> <span data-i18n="只看不需綁卡">只看不需綁卡</span></label>
-    <label><input type="checkbox" id="q_comm" onchange="renderCatalog()"> <span data-i18n="只看可商用">只看可商用</span></label>
-    <label><span data-i18n="排序">排序</span> <select id="q_sort" onchange="renderCatalog()"><option value="" data-i18n="預設">預設</option><option value="verified" data-i18n="最近查證">最近查證</option><option value="newest" data-i18n="最近發現">最近發現</option><option value="name" data-i18n="名稱">名稱</option></select></label>
-    <label><span data-i18n="類型">類型</span> <select id="q_kind" onchange="renderCatalog()"><option value="" data-i18n="全部">全部</option><option value="service" data-i18n="服務">服務</option><option value="content" data-i18n="內容型">內容型</option><option value="eligibility" data-i18n="資格計畫">資格計畫</option></select></label>
-    <label><span data-i18n="搜尋">搜尋</span> <input type="text" id="q_text" oninput="renderCatalog()"></label>
-  </div>
-  <div class="offers" id="offers"></div>
-  <h3 id="staleH" style="display:none"></h3><div class="offers" id="staleOffers"></div>
-  <h3 id="expH" style="display:none"></h3><div class="offers" id="expOffers"></div>
-</section>
-
-<!-- 總覽 -->
-<section id="ov" class="hidden">
-  <div class="gauges" id="gauges"></div>
-  <div class="viz" id="viz"></div>
-  <div class="lights" id="lights"></div>
-  <details class="mini-fold"><summary data-i18n="燈號與旗標說明">燈號與旗標說明</summary><div class="legend" id="legendOv"></div></details>
-  <h2 data-i18n="警示清單">警示清單 — 需要接手或注意（置頂 → 紅 → 黃 → 到期近者）</h2>
-  <div id="alerts"></div>
-  <div class="cols">
-    <div class="card"><h3 data-i18n="時間軸（未來 30 天）">時間軸（未來 30 天）</h3><div id="timeline"></div></div>
-    <div class="card"><h3 data-i18n="本週行動摘要">本週行動摘要</h3><div id="weeksum"></div></div>
-  </div>
-</section>
-
-<!-- 台帳 -->
-<section id="led" class="hidden">
-  <div class="card" id="onboardCard" style="display:none"><h3 data-i18n="歡迎使用我的資源">歡迎使用「我的資源」</h3><p class="sub" data-i18n="引導步驟">三步驟：① 在「可用資源」挑想用的，點「加入我的資源」；② 到服務官網完成申請後，回來點「我已申請」；③ 之後這裡會幫你盯額度、到期與扣款風險。</p><p class="sub" data-i18n="引導本機">你的紀錄只存在這個瀏覽器，不會上傳到我們的伺服器；換裝置前記得匯出備份，或連接你自己的 Google Drive 同步。</p><button class="btn small" onclick="show('cat')" data-i18n="去逛可用資源">去逛可用資源</button> <button class="btn small ghost" onclick="reseed()" data-i18n="載入示範資料">載入示範資料看範例</button></div>
-  <div class="toolbar">
-    <span class="sub" id="lastExportInfo"></span><br><button class="btn small gold" onclick="exportICS()" data-i18n="匯出 .ics 行事曆（到期／取消日）">匯出 .ics 行事曆（到期／取消日）</button>
-    <button class="btn small" onclick="exportJSON()" data-i18n="匯出完整備份 JSON">匯出完整備份 JSON</button>
-    <button class="btn small" onclick="exportCSV()" data-i18n="匯出 CSV">匯出 CSV</button>
-    <button class="btn small" onclick="document.getElementById('importFile').click()" data-i18n="匯入備份 JSON">匯入備份 JSON</button>
-    <input type="file" id="importFile" accept=".json" class="hidden" onchange="importJSON(event)">
-    <button class="btn small" onclick="reseed()" data-i18n="重載示範資料">重載示範資料</button>
-    <button class="btn small" onclick="clearAll()" data-i18n="清空全部">清空全部</button>
+  <div class="card">
+    <h3 data-i18n="備份與資料">備份與資料</h3>
+    <span class="sub" id="lastExportInfo"></span><br>
+    <div class="toolbar" style="margin-top:8px;">
+      <button class="btn small gold" onclick="exportICS()" data-i18n="匯出 .ics 行事曆（到期／取消日）">匯出 .ics 行事曆（到期／取消日）</button>
+      <button class="btn small" onclick="exportJSON()" data-i18n="匯出完整備份 JSON">匯出完整備份 JSON</button>
+      <button class="btn small" onclick="exportCSV()" data-i18n="匯出 CSV">匯出 CSV</button>
+      <button class="btn small" onclick="document.getElementById('importFile').click()" data-i18n="匯入備份 JSON">匯入備份 JSON</button>
+      <input type="file" id="importFile" accept=".json" class="hidden" onchange="importJSON(event)">
+      <button class="btn small" onclick="reseed()" data-i18n="重載示範資料">重載示範資料</button>
+      <button class="btn small" onclick="clearAll()" data-i18n="清空全部">清空全部</button>
+    </div>
+    <details class="mini-fold"><summary data-i18n="燈號與旗標說明">燈號與旗標說明</summary><div class="legend" id="legendLed"></div></details>
   </div>
   <div class="card hidden" id="syncCard">
     <h3><span data-i18n="雲端同步標題">雲端同步（你的 Google Drive）</span> <span id="syncDot" style="display:none;color:var(--gold);" title="unsynced">●</span></h3>
@@ -224,20 +291,6 @@
     <label class="sub" style="display:block;margin-top:10px;"><input type="checkbox" id="syncAutoChk" onchange="syncAutoToggle(this)"> <span data-i18n="自動同步">自動同步（變更後自動上傳）</span></label>
     <p class="sub" data-i18n="自動同步註">自動同步預設關閉。開啟後，本地變更會自動覆寫雲端備份；若本地資料誤失，雲端可能跟著被覆寫。自動模式只上傳、永不自動還原。</p>
   </div>
-  <div class="card" style="overflow-x:auto;"><details class="mini-fold"><summary data-i18n="燈號與旗標說明">燈號與旗標說明</summary><div class="legend" id="legendLed"></div></details>
-    <h3 id="candH" style="display:none"></h3><div id="candList"></div>
-    <table id="ledger"></table></div>
-  <p class="sub">批次操作僅有匯出與人工檢視類動作 — 系統不存在批次標記已驗證、自動申請、自動綁卡、自動付款的路徑（規格 §14 驗收第 6 項）。</p>
-</section>
-
-<!-- 風險中心 -->
-<section id="risk" class="hidden">
-  <h2 data-i18n="風險中心">風險中心</h2>
-  <div class="card" id="riskCenter"></div>
-</section>
-
-<!-- 新增/編輯 -->
-<section id="add" class="hidden">
   <h2 id="formTitle">新增一筆資源</h2>
   <div class="card">
   <form id="claimForm" novalidate onsubmit="return false;">
@@ -428,7 +481,7 @@ function render(){
   +'<span style="color:var(--gold);">'+T('待確認')+' <b>'+pendN+'</b></span>';
 
   // 警示清單
-  var alerts=claims.filter(function(c){return c.status==='active'&&(sortScore(c)>0||chargeRisk(c)==='pending');}).slice();
+  var alerts=claims.filter(function(c){return c.status==='active'&&(sortScore(c)>0||chargeRisk(c)==='pending')&&!isSnoozed(c);}).slice();
   alerts.sort(function(a,b){var s=sortScore(b)-sortScore(a);if(s)return s;var da=daysTo(a.expires),db=daysTo(b.expires);da=da==null?9999:da;db=db==null?9999:db;return da-db;});
   document.getElementById('alerts').innerHTML=alerts.length?alerts.map(function(c){
     var l=lamp(c),cr=chargeRisk(c),top=(cr==='active'&&c.cancelDate&&daysTo(c.cancelDate)<0);
@@ -438,6 +491,7 @@ function render(){
     return '<div class="alert '+(top?'top':'warn')+'"><div class="row1"><span class="name"><span class="dot '+(l.k==='red'?'r':l.k==='green'?'g':l.k==='grey'?'gr':'y')+'"></span>'+esc(c.name)+fl+'</span><span class="meta">'+esc(catName(c.category))+'・'+esc(c.purpose)+'・'+T(l.label)+'（'+T(l.why)+'）</span></div>'
      +'<div class="detail">'+rem+when+'<br>'+T('接手準備：')+(c.replName?esc(c.replName)+'（'+T(replLabel(c.replStatus))+'）':T('無'))+'</div>'
      +'<button class="btn small gold" style="color:var(--gold);margin-top:8px;" onclick="doAction(\''+c.id+'\')">'+T(actionFor(c))+'</button> '
+     +((c.expires||c.cancelDate)?'<button class="btn small" style="margin-top:8px;" onclick="openCalPicker(\''+c.id+'\')">'+T('加進行事曆')+'</button> ':'')
      +'<button class="btn small" style="margin-top:8px;" onclick="editClaim(\''+c.id+'\')">'+T('編輯')+'</button></div>';
   }).join(''): '<p class="sub">'+T('目前沒有警示項目。')+'</p>';
 
@@ -488,15 +542,9 @@ function render(){
   +'<div class="tl-item"><span>'+T('已過最晚取消日（置頂中）')+'</span><span class="d">'+finN+T(' 筆')+'</span></div>'
   +'<div class="tl-item"><span>'+T('待確認是否已扣款')+'</span><span class="d">'+pastCharge.length+T(' 筆')+'</span></div>';
 
-  // 台帳
-  var rows=claims.map(function(c){
-    var l=lamp(c);
-    var rem=c.kind==='seat'?('使用中 '+c.remaining+'／'+c.total):(c.total!=null?(c.remaining+' '+esc(c.unit)+'（'+pct(c)+'%）'):'未標');
-    if(c.kind==='consumptive'&&c.total!=null)rem+='<div class="minibar"><i style="width:'+Math.max(0,Math.min(100,pct(c)))+'%;background:'+(l.k==='red'?'#e5484d':(l.k==='yellow'||l.k==='period')?'#e8a13a':'#3fb68b')+'"></i></div>';
-    return '<tr><td><span class="dot '+(l.k==='red'?'r':l.k==='green'?'g':l.k==='grey'?'gr':'y')+'" title="'+esc(l.label+'：'+l.why)+'"></span></td><td>'+esc(c.name)+'</td><td>'+esc(catName(c.category))+'／'+esc(c.purpose)+'</td><td>'+rem+'</td><td>'+(c.expires||(c.resetDate?T('週期重置')+' '+c.resetDate:'—'))+'</td><td>'+(c.replName?T(replLabel(c.replStatus)):T('無'))+'</td><td>'+T(cardLabel(c.card))+'</td><td>'+T(renewLabel(c.renew))+'</td><td>'+c.verifiedDays+T(' 天前')+'</td><td>'+c.usageDays+T(' 天前')+'</td>'
-     +'<td><button class="btn small" onclick="editClaim(\''+c.id+'\')">'+T('編輯')+'</button> <button class="btn small" onclick="delClaim(\''+c.id+'\')">'+T('刪除')+'</button></td></tr>';
-  }).join('');
-  document.getElementById('ledger').innerHTML='<tr><th>'+T('燈號')+'</th><th>'+T('名稱')+'</th><th>'+T('分類／用途')+'</th><th>'+T('剩餘')+'</th><th>'+T('到期／重置')+'</th><th>'+T('接手')+'</th><th>'+T('綁卡')+'</th><th>'+T('自動續')+'</th><th>'+T('條款查證')+'</th><th>'+T('用量更新')+'</th><th></th></tr>'+rows;
+  // 台帳（卡片列＋倒數＋一鍵記錄）
+  var sortedClaims=claims.slice().sort(function(a,b){var s=sortScore(b)-sortScore(a);if(s)return s;var da=daysTo(a.expires),db=daysTo(b.expires);da=da==null?9999:da;db=db==null?9999:db;return da-db;});
+  document.getElementById('ledgerList').innerHTML=sortedClaims.length?sortedClaims.map(claimRow).join(''):'<p class="sub">'+T('目前沒有紀錄。')+'</p>';
 
   // 風險中心
   var det=claims.filter(function(c){return chargeRisk(c)==='active'&&c.chargeAmt!=null;});
@@ -509,6 +557,7 @@ function render(){
   rh+='<h3 style="margin-top:16px;">'+T('待確認是否已扣款')+'</h3>'+(pastCharge.length?pastCharge.map(function(c){return '<div class="risk-row"><span>'+esc(c.name)+'（預計扣款日 '+c.chargeDate+' 已過）</span><span><button class="btn small gold" style="color:var(--gold);" onclick="confirmCharge(\''+c.id+'\',\'charged\')">'+T('已扣款')+'</button> <button class="btn small" onclick="confirmCharge(\''+c.id+'\',\'not\')">'+T('未扣款')+'</button></span></div>';}).join(''):'<p class="sub">無</p>');
   rh+='<p class="sub" style="margin-top:12px;">依原始幣別分組，不合計跨幣總額。</p>';
   document.getElementById('riskCenter').innerHTML=rh;
+  renderSoon();updateTodoBadge();renderVisitBanner();
 }
 function gCard(v,lbl,note){return '<div class="gauge-card"><div class="val">'+(v==null?'—':v+'%')+'</div><div class="lbl">'+lbl+'</div><div class="note">'+note+'</div></div>';}
 function replLabel(s){return {none:'無',recorded:'僅記錄未評估',pending:'待領取',claimed:'已領取未驗證',verified:'已驗證可接手'}[s]||s;}
@@ -517,7 +566,7 @@ function renewLabel(s){return {none:'無',on:'開啟',off:'已關閉',unknown:'�
 function periodLabel(p){return p==='monthly'?'月':p==='yearly'?'年':'次';}
 
 function show(id){
-  ['cat','ov','led','risk','add'].forEach(function(s){document.getElementById(s).classList.add('hidden');});
+  ['cat','led','todo','adv'].forEach(function(s){document.getElementById(s).classList.add('hidden');});
   document.getElementById(id).classList.remove('hidden');
   document.querySelectorAll('nav.tabs button').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-t')===id);});
 }
@@ -571,7 +620,7 @@ function editClaim(id){
   set('f_cancelDate',c.cancelDate);set('f_chargeDate',c.chargeDate);set('f_primary',c.primary?'1':'0');set('f_replName',c.replName);set('f_replStatus',c.replStatus);
   set('f_verifiedDays',c.verifiedDays);set('f_usageDays',c.usageDays);set('f_keepInterval',c.keepInterval);set('f_keepLast',c.keepLast);
   document.getElementById('formTitle').textContent='編輯：'+c.name;
-  show('add');
+  show('adv');
 }
 function resetForm(){document.getElementById('claimForm').reset();document.getElementById('f_id').value='';var ft=document.getElementById('formTitle');ft.textContent=T('新增一筆資源');}
 function delClaim(id){if(!confirm('確定刪除這筆？'))return;claims=claims.filter(function(x){return x.id!==id;});save();render();}
@@ -594,28 +643,28 @@ function importJSON(ev){
     try{var d=JSON.parse(reader.result);
       if(d&&d.format==='FR-BACKUP'){claims=Array.isArray(d.claims)?d.claims:[];saveCands(Array.isArray(d.candidates)?d.candidates:[]);}
       else if(Array.isArray(d)){claims=d;}
-      else{alert('格式不正確');return;}
-      save();render();renderCatalog();alert(LANG==='en'?'Backup imported (claims + to-claim list restored).':'備份已匯入（我的資源＋待領取清單一併還原）。');
-    }catch(e){alert('匯入失敗：'+e.message);}
+      else{showToast('格式不正確');return;}
+      save();render();renderCatalog();showToast(LANG==='en'?'Backup imported (claims + to-claim list restored).':'備份已匯入（我的資源＋待領取清單一併還原）。');
+    }catch(e){showToast('匯入失敗：'+e.message);}
   };
   reader.readAsText(f);ev.target.value='';
 }
 function exportICS(){
   var evs=[];
   claims.forEach(function(c){
-    [['到期',c.expires],['最晚取消日',c.cancelDate],['預計扣款日',c.chargeDate]].forEach(function(pair){
-      if(pair[1])evs.push({d:pair[1].replace(/-/g,''),s:c.name+' '+pair[0]});
+    [['到期',c.expires,'expiry'],['最晚取消日',c.cancelDate,'cancel'],['預計扣款日',c.chargeDate,'charge']].forEach(function(t){
+      if(t[1])evs.push(icsVEvent({uid:'wi-'+c.id+'-'+t[2]+'-'+t[1].replace(/-/g,'')+'@atlas.warmisland.studio',dateISO:t[1],title:c.name+' '+t[0],desc:c.name+' '+t[0]+'：'+t[1]+'\n由暖島資源圖鑑建立\nhttps://atlas.warmisland.studio'}));
     });
   });
-  var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//FR Ledger Prototype//ZH-TW'].concat(evs.map(function(e){return ['BEGIN:VEVENT','DTSTART;VALUE=DATE:'+e.d,'SUMMARY:'+e.s,'END:VEVENT'].join('\r\n');})).concat(['END:VCALENDAR']).join('\r\n');
-  download('free-resource-ledger.ics',ics,'text/calendar');
+  download('free-resource-ledger.ics',icsDoc(evs),'text/calendar');
 }
 
 // ===== i18n 與友善分類（雙層映射，P-4） =====
 var LANG=localStorage.getItem('frLang')||'zh';
 var CATN={zh:{'MODEL-API':'AI 對話與寫作','COMPUTE':'雲端運算','CI-CD':'程式開發','HOSTING':'架設網站','STORAGE-DB':'儲存與資料庫','VOICE':'語音生成','MEDIA-GEN':'圖片與影片生成','DEV-TOOL':'開發工具','PRODUCTIVITY':'辦公與生產力','OTHER':'其他'},en:{'MODEL-API':'AI Chat & Writing','COMPUTE':'Cloud Computing','CI-CD':'Coding & CI','HOSTING':'Web Hosting','STORAGE-DB':'Storage & Databases','VOICE':'Voice Generation','MEDIA-GEN':'Image & Video','DEV-TOOL':'Dev Tools','PRODUCTIVITY':'Productivity','OTHER':'Other'}};
 function catName(code){return (CATN[LANG]&&CATN[LANG][code])||code;}
-var EN={'暖島資源圖鑑':'Warm Island Resource Atlas','好資源，暖島都為您整理好了':'Good resources, gathered for you by Warm Island','原型標籤':'v1.2 · 146 verified entries · personal section 100% local (no account)','頁首說明':'Public atlas: the system scans, screens and catalogs good resources on a schedule — open it and see what you can use, mostly free, plus a few clearly-flagged high-value paid picks; scan output is published only after approval. Once you claim something, it goes to My Resources (100% local) for quota, expiry and risk tracking.','可用資源':'Available','我的總覽':'My Overview','台帳':'My Resources','我的資源':'My Resources','風險中心':'Risk Center','＋ 新增／編輯':'+ Add / Edit','本輪掃描（第一輪・真實數據）':'This scan (round 1 · real data)','核准來源':'Approved sources','抓到條目':'Items fetched','去重與剔除失效後':'After dedupe & dead-link removal','通過篩檢（資格／地區／風險）':'Passed screening (eligibility / region / risk)','本頁節錄展示':'Shown on this page (excerpt)','漏斗說明':'Coverage = the approved source list, not the whole web. Round 1 (2026-11-13): 56 source targets — 35 ok/partial, 3 need re-parse, 7 blocked, 11 unverified; cumulative published: 73 entries (tier-1 35 + tier-2 verified 20 + round-2 new 6 + RELEASE-004 new 1 + RELEASE-005 new 4 + RELEASE-008 new 7).','分類':'Category','只看不需綁卡':'No card required only','只看可商用':'Commercial use only','只看即將截止（7 天）':'Deadline within 7 days','搜尋':'Search','警示清單':'Alerts — act or watch (pinned → red → yellow → soonest)','時間軸（未來 30 天）':'Timeline (next 30 days)','本週行動摘要':'This week','風險中心':'Risk Center','匯出 .ics 行事曆（到期／取消日）':'Export .ics (expiry / cancel dates)','匯出完整備份 JSON':'Export full backup (JSON)','匯出 CSV':'Export CSV','匯入備份 JSON':'Import backup (JSON)','重載示範資料':'Reload demo data','清空全部':'Clear all','雲端同步標題':'Cloud sync (your Google Drive)','雲端同步說明':'Backups are stored in a hidden app folder in your own Google Drive — only this page can access it, and we never see your data. Local storage stays primary; connect the same Google account on another device to restore.','自動同步':'Auto sync (upload on change)','自動同步註':'Auto sync is off by default. When on, local changes automatically overwrite the cloud backup; if local data is lost by mistake, the cloud copy may be overwritten too. Auto mode only uploads and never restores automatically.','連接 Google Drive':'Connect Google Drive','立即同步':'Sync now','從雲端還原':'Restore from cloud','中斷連接':'Disconnect','新增一筆資源':'Add a resource','儲存':'Save','取消編輯':'Cancel edit','名稱':'Name','用途 purpose':'Purpose','狀態':'Status','額度型態':'Quota type','總額度（席位型＝上限）':'Total quota (seats = cap)','剩餘（席位型＝使用中數）':'Remaining (seats = in use)','單位':'Unit','鎖定額度（綁卡才解鎖，不計入剩餘%）':'Locked quota (card unlock, excluded from %)','到期日':'Expiry date','重置':'Reset','下次重置日':'Next reset date','綁卡狀態':'Card status','自動續訂':'Auto-renew','扣款觸發':'Charge trigger','潛在扣款金額':'Potential charge','幣別':'Currency','扣款週期':'Charge period','最晚取消日':'Cancel-by date','預計扣款日':'Expected charge date','主力（計入備援單位）':'Primary (counts for backup units)','接手名稱':'Backup name','接手狀態':'Backup status','條款查證（幾天前）':'Terms verified (days ago)','用量更新（幾天前）':'Usage updated (days ago)','保活週期（天，無留空）':'Keepalive interval (days)','上次保活（幾天前）':'Last keepalive (days ago)','全部':'All','目前可用（節錄）':'Available now (excerpt)','本週新發現':'New this week','7 天內截止申請':'Deadline ≤ 7 days','不需綁卡':'No card needed','待查區（超過 30 天未驗證）':'To verify (not verified for 30+ days)','已結束（申請已截止）':'Ended (application closed)','待領取清單':'To claim','我已申請':'I applied','略過':'Skip','待領取':'To claim','已建立紀錄':'Record created','加入我的資源':'Add to My Resources','已加入（待領取）':'Added (to claim)','看官方頁':'Official page','待重新驗證':'Needs re-verification','預估扣款':'Est. charge','取消條件':'Cancel terms','待查證':'Unverified','無續訂扣款':'No renewal charge','可自行關閉續訂':'Self-serve renewal off','僅能取消訂閱':'Cancel subscription only','申請截止：剩':'Apply by: ',' 天':'d left','申請期限：長期開放':'Applications: open-ended','申請截止：日期待查證':'Deadline: not yet verified','已截止':'Closed','需綁卡':'Card required','綁卡未知':'Card: unknown','免費後自動續訂':'Auto-renews after free period','續訂未知':'Renewal unknown','商用':'Commercial','可':'Yes','不可':'No','未知':'Unknown','資格':'Eligibility','發現於':'Found ','驗證於':'verified ',' 天前':'d ago','沒有符合篩選的資源 — 放寬條件試試，或等下一輪掃描。':'No matches — loosen the filters or wait for the next scan.','上次匯出備份':'Last backup export','從未':'never','已逾 30 天未備份，建議匯出':'30+ days without a backup — export recommended','整體額度健康':'Overall quota health','現在可用率':'Usable now','紅燈':'Red','黃燈':'Yellow','綠燈':'Green','灰燈':'Grey','本期耗盡':'Used up (period)','尚未領取':'Not claimed yet','額度未標':'Quota unmarked','已到期':'Expired','30 天內到期':'Expires within 30 days','席位可用':'Seats available','等待重置，不亮紅燈':'Waiting for reset','額度耗盡':'Quota exhausted','剩餘 ≤10% 且 7 天內到期':'≤10% left & expires ≤7d','剩餘 ≤30%':'≤30% left','額度充足':'Plenty left','燈號':'Lamp','分類／用途':'Category / Purpose','剩餘':'Remaining','到期／重置':'Expiry / Reset','接手':'Backup','綁卡':'Card','自動續':'Renewal','條款查證':'Terms','用量更新':'Usage','編輯':'Edit','刪除':'Delete','確定曝險':'Confirmed exposure','待確認曝險':'Unconfirmed exposure','按量計費風險':'Usage-based billing risk','已扣款':'Charged','未扣款':'Not charged','無':'None','本週到期':'Expiring this week','本週最晚取消日':'Cancel-by this week','已過最晚取消日（置頂中）':'Past cancel-by (pinned)','待確認是否已扣款':'Confirm whether charged',' 筆':'','接手準備：':'Backup: ','目前沒有警示項目。':'No alerts right now.','30 天內無事件。':'No events within 30 days.','使用中':'Active','候選（未領取）':'Candidate','已結束':'Ended','消耗型':'Consumptive','並行上限型（席位）':'Concurrent cap (seats)','時間型':'Time-based','未標':'Unmarked','不重置':'No reset','每月重置':'Monthly reset','每年重置':'Yearly reset','未綁卡':'No card','已綁卡':'Card bound','已綁卡但已移除':'Bound, removed','有-已開啟':'Yes — on','有-已關閉':'Yes — off','轉訂閱自動續費':'Auto-renew subscription','超額按量計費':'Overage billing','兩者':'Both','月':'Monthly','年':'Yearly','一次':'Once','是':'Yes','否':'No','無接手':'No backup','僅記錄未評估':'Recorded only','已領取未驗證':'Claimed, unverified','已驗證可接手':'Verified backup','未綁':'No card','已綁':'Bound','已移除':'Removed','開啟':'On','已關閉':'Off','自動續':'Auto-renew','取消期限近':'Cancel-by near','資料過期':'Stale data','用量待更新':'Usage stale','需保活':'Keepalive','保活將到期':'Keepalive due','財務危急':'FINANCIAL RISK','待確認':'Needs check','關自動續':'Turn off renewal','先確認綁卡狀態':'Confirm card status','領接手':'Claim backup','確認結束':'Confirm ended','等重置／先用備援':'Wait reset / use backup','驗證接手（三項勾選）':'Verify backup (3 checks)','補驗證（條款）':'Re-verify terms','補用量快照':'Update usage','先用':'Use first','到期':'Expiry','最晚取消':'Cancel-by','預計扣款':'Charge','週期重置':'Reset','備援覆蓋率（主・L2 已領取）':'Backup coverage (main · L2)','綁卡曝險（確定・依幣別分組）':'Card exposure (confirmed, by currency)','單位個':'','單位條':'','頁尾說明':'v1.2: the catalog holds 146 verified entries (RELEASE-001–009 onward, kept current by scheduled scans); My Resources starts empty with an onboarding guide, demo data loads on demand. Personal records live in this browser localStorage and are never sent to our servers; you may optionally sync them to your own Google Drive.','如：HeyGen Voice Turbo Free':'e.g. HeyGen Voice Turbo Free','如：tts、gpu-inference':'e.g. tts, gpu-inference','已儲存':'Saved','複製內容':'Copy','下載檔案':'Download file','關閉':'Close','詳情':'Details','部分查證原因':'Partially verified: ','掃描現況':'Scan status','最近異動':'Recent changes','回報錯誤／提報新資源':'Report an error / Suggest a resource','類型':'Type','資源名稱／網址':'Resource name / URL','回報錯誤':'Report an error','提報新資源':'Suggest a resource','其他建議':'Other suggestion','產生回報內容':'Compose report','回報說明':'Reports and suggestions are collected via a Tally form and emailed to the Warm Island inbox; required fields and URL format are validated by the form, with spam filtering. The form loads only when you click the button.','開啟回報表單':'Open the report form','關於圖鑑':'About this atlas','說明':'Details','燈號規則說明':'How the status lights work','燈號與旗標說明':'Lamp & flag legend','情境':'Use case','只看免費':'Free only','高CP・付費精選':'High-value paid pick','配音・語音':'Voice & TTS','生成圖片':'AI images','生成影片':'AI video','生成音樂':'AI music','設計・修圖':'Design & photo','影音處理':'Media tools','免費素材':'Free stock media','辦公・效率':'Office & productivity','學習・課程':'Learning & courses','架網站':'Web hosting','雲端運算':'Cloud compute','AI 模型・API':'AI models & APIs','資料庫・儲存':'Databases & storage','寫程式・開發':'Coding & dev tools','生活・查詢':'Life & lookup','主題':'Theme','夜林':'Night','奶油':'Cream','深海':'Ocean','抹茶':'Matcha','暖島工作室':'Warm Island Studio','工作室說明':'This atlas is maintained by Warm Island Studio. More works and news:','工作室首頁':'Studio homepage','工作室社群':'Studio community','奇妙合租日常':'Wonderful Cohabitation Days · 30-Day Chronicle','測試站':'test site','工作室註記':'The studio homepage is under construction (framework only); Cohabitation Days is on a test site for now — links will be updated when the official domain launches.','掃描說明':'Coverage = the approved source list, not the whole web; scan output is published only after approval. The catalog is monitored by a full sweep every 2 days and a light sweep daily; terms changes go through the pending-release gate.','排序':'Sort','預設':'Default','即將截止':'Deadline soonest','最近查證':'Recently verified','最近發現':'Recently found','名稱':'Name','服務':'Services','內容型':'Content','資格計畫':'Eligibility programs','來源清單':'Source list','來源組成':'Source mix','最近全掃':'Last full sweep','最近輕掃':'Last light sweep','目錄最後更新':'Catalog updated','固定網址':'Permanent link','說明提示':'Description (e.g. quota changed, link broken, or a resource and its free plan to suggest)','匯出內容':'Export','匯出說明':'The preview panel blocks automatic downloads, so exports are shown here first: copy the content, or use Download to save the file.','燈號說明':'Lamp legend','旗標說明':'Flags','本期耗盡說明':'Used up this period: resets next cycle (not red)','財務危急說明':'past cancel-by date and auto-charge is on — act now','待確認說明':'card or renewal status unknown','綁卡自動續說明':'card bound / auto-renew on','資料過期說明':'terms not verified for 30+ days','需保活說明':'needs periodic activity to stay alive','紅燈說明':'Red: exhausted / expired / ≤10% left near expiry','黃燈說明':'Yellow: ≤30% left or expires within 30 days','綠燈說明':'Green: plenty left','灰燈說明':'Grey: not claimed / unmarked / ended','燈號分佈':'Lamp distribution','未來30天到期':'Expiring within 30 days','紅燈：耗盡／到期／≤10%':'Red: exhausted / expired / ≤10%','黃燈：≤30% 或 30 天內到期':'Yellow: ≤30% or expires in 30d','綠燈：額度充足':'Green: plenty left','灰燈：未領取／未標／已結束':'Grey: not claimed / unmarked / ended','本期耗盡：等下期重置':'Used up: resets next cycle','已過取消日、會扣款':'past cancel-by, will charge','綁卡／續訂未知':'card / renewal unknown','已綁卡、續訂開':'card bound, renewal on','條款逾 30 天未查證':'terms stale 30d+','要定期活動保活':'needs periodic activity','部分查證':'Partially verified','授權':'License','授權依據':'License basis','需署名':'Attribution','需自架':'Self-hosting','待查':'Not yet verified','歡迎使用我的資源':'Welcome to My Resources','引導步驟':'Three steps: (1) pick a resource in Available and tap Add to My Resources; (2) apply on the official site, then come back and tap I applied; (3) this page then tracks quota, expiry and charge risk for you.','引導本機':'Your records live only in this browser and are never uploaded to our servers; export a backup before switching devices, or connect your own Google Drive to sync.','去逛可用資源':'Browse available resources','載入示範資料':'Load demo data','本期耗盡說明':'Used up this period: resets next cycle (not red)','旗標說明':'Flags','財務危急說明':'past cancel-by date and auto-charge is on — act now','待確認說明':'card or renewal status unknown','綁卡自動續說明':'card bound / auto-renew on','資料過期說明':'terms not verified for 30+ days','需保活說明':'needs periodic activity to stay alive'};
+var EN={'暖島資源圖鑑':'Warm Island Resource Atlas','好資源，暖島都為您整理好了':'Good resources, gathered for you by Warm Island','原型標籤':'v1.3 · 146 verified entries · personal section 100% local (no account)','頁首說明':'Public atlas: the system scans, screens and catalogs good resources on a schedule — open it and see what you can use, mostly free, plus a few clearly-flagged high-value paid picks; scan output is published only after approval. Once you claim something, it goes to My Resources (100% local) for quota, expiry and risk tracking.','可用資源':'Available','我的總覽':'My Overview','台帳':'My Resources','我的資源':'My Resources','風險中心':'Risk Center','＋ 新增／編輯':'+ Add / Edit','本輪掃描（第一輪・真實數據）':'This scan (round 1 · real data)','核准來源':'Approved sources','抓到條目':'Items fetched','去重與剔除失效後':'After dedupe & dead-link removal','通過篩檢（資格／地區／風險）':'Passed screening (eligibility / region / risk)','本頁節錄展示':'Shown on this page (excerpt)','漏斗說明':'Coverage = the approved source list, not the whole web. Round 1 (2026-11-13): 56 source targets — 35 ok/partial, 3 need re-parse, 7 blocked, 11 unverified; cumulative published: 73 entries (tier-1 35 + tier-2 verified 20 + round-2 new 6 + RELEASE-004 new 1 + RELEASE-005 new 4 + RELEASE-008 new 7).','分類':'Category','只看不需綁卡':'No card required only','只看可商用':'Commercial use only','只看即將截止（7 天）':'Deadline within 7 days','搜尋':'Search','警示清單':'Alerts — act or watch (pinned → red → yellow → soonest)','時間軸（未來 30 天）':'Timeline (next 30 days)','本週行動摘要':'This week','風險中心':'Risk Center','匯出 .ics 行事曆（到期／取消日）':'Export .ics (expiry / cancel dates)','匯出完整備份 JSON':'Export full backup (JSON)','匯出 CSV':'Export CSV','匯入備份 JSON':'Import backup (JSON)','重載示範資料':'Reload demo data','清空全部':'Clear all','雲端同步標題':'Cloud sync (your Google Drive)','雲端同步說明':'Backups are stored in a hidden app folder in your own Google Drive — only this page can access it, and we never see your data. Local storage stays primary; connect the same Google account on another device to restore.','自動同步':'Auto sync (upload on change)','自動同步註':'Auto sync is off by default. When on, local changes automatically overwrite the cloud backup; if local data is lost by mistake, the cloud copy may be overwritten too. Auto mode only uploads and never restores automatically.','連接 Google Drive':'Connect Google Drive','立即同步':'Sync now','從雲端還原':'Restore from cloud','中斷連接':'Disconnect','新增一筆資源':'Add a resource','儲存':'Save','取消編輯':'Cancel edit','名稱':'Name','用途 purpose':'Purpose','狀態':'Status','額度型態':'Quota type','總額度（席位型＝上限）':'Total quota (seats = cap)','剩餘（席位型＝使用中數）':'Remaining (seats = in use)','單位':'Unit','鎖定額度（綁卡才解鎖，不計入剩餘%）':'Locked quota (card unlock, excluded from %)','到期日':'Expiry date','重置':'Reset','下次重置日':'Next reset date','綁卡狀態':'Card status','自動續訂':'Auto-renew','扣款觸發':'Charge trigger','潛在扣款金額':'Potential charge','幣別':'Currency','扣款週期':'Charge period','最晚取消日':'Cancel-by date','預計扣款日':'Expected charge date','主力（計入備援單位）':'Primary (counts for backup units)','接手名稱':'Backup name','接手狀態':'Backup status','條款查證（幾天前）':'Terms verified (days ago)','用量更新（幾天前）':'Usage updated (days ago)','保活週期（天，無留空）':'Keepalive interval (days)','上次保活（幾天前）':'Last keepalive (days ago)','全部':'All','目前可用（節錄）':'Available now (excerpt)','本週新發現':'New this week','7 天內截止申請':'Deadline ≤ 7 days','不需綁卡':'No card needed','待查區（超過 30 天未驗證）':'To verify (not verified for 30+ days)','已結束（申請已截止）':'Ended (application closed)','待領取清單':'To claim','我已申請':'I applied','略過':'Skip','待領取':'To claim','已建立紀錄':'Record created','加入我的資源':'Add to My Resources','已加入（待領取）':'Added (to claim)','看官方頁':'Official page','待重新驗證':'Needs re-verification','預估扣款':'Est. charge','取消條件':'Cancel terms','待查證':'Unverified','無續訂扣款':'No renewal charge','可自行關閉續訂':'Self-serve renewal off','僅能取消訂閱':'Cancel subscription only','申請截止：剩':'Apply by: ',' 天':'d left','申請期限：長期開放':'Applications: open-ended','申請截止：日期待查證':'Deadline: not yet verified','已截止':'Closed','需綁卡':'Card required','綁卡未知':'Card: unknown','免費後自動續訂':'Auto-renews after free period','續訂未知':'Renewal unknown','商用':'Commercial','可':'Yes','不可':'No','未知':'Unknown','資格':'Eligibility','發現於':'Found ','驗證於':'verified ',' 天前':'d ago','沒有符合篩選的資源 — 放寬條件試試，或等下一輪掃描。':'No matches — loosen the filters or wait for the next scan.','上次匯出備份':'Last backup export','從未':'never','已逾 30 天未備份，建議匯出':'30+ days without a backup — export recommended','整體額度健康':'Overall quota health','現在可用率':'Usable now','紅燈':'Red','黃燈':'Yellow','綠燈':'Green','灰燈':'Grey','本期耗盡':'Used up (period)','尚未領取':'Not claimed yet','額度未標':'Quota unmarked','已到期':'Expired','30 天內到期':'Expires within 30 days','席位可用':'Seats available','等待重置，不亮紅燈':'Waiting for reset','額度耗盡':'Quota exhausted','剩餘 ≤10% 且 7 天內到期':'≤10% left & expires ≤7d','剩餘 ≤30%':'≤30% left','額度充足':'Plenty left','燈號':'Lamp','分類／用途':'Category / Purpose','剩餘':'Remaining','到期／重置':'Expiry / Reset','接手':'Backup','綁卡':'Card','自動續':'Renewal','條款查證':'Terms','用量更新':'Usage','編輯':'Edit','刪除':'Delete','確定曝險':'Confirmed exposure','待確認曝險':'Unconfirmed exposure','按量計費風險':'Usage-based billing risk','已扣款':'Charged','未扣款':'Not charged','無':'None','本週到期':'Expiring this week','本週最晚取消日':'Cancel-by this week','已過最晚取消日（置頂中）':'Past cancel-by (pinned)','待確認是否已扣款':'Confirm whether charged',' 筆':'','接手準備：':'Backup: ','目前沒有警示項目。':'No alerts right now.','30 天內無事件。':'No events within 30 days.','使用中':'Active','候選（未領取）':'Candidate','已結束':'Ended','消耗型':'Consumptive','並行上限型（席位）':'Concurrent cap (seats)','時間型':'Time-based','未標':'Unmarked','不重置':'No reset','每月重置':'Monthly reset','每年重置':'Yearly reset','未綁卡':'No card','已綁卡':'Card bound','已綁卡但已移除':'Bound, removed','有-已開啟':'Yes — on','有-已關閉':'Yes — off','轉訂閱自動續費':'Auto-renew subscription','超額按量計費':'Overage billing','兩者':'Both','月':'Monthly','年':'Yearly','一次':'Once','是':'Yes','否':'No','無接手':'No backup','僅記錄未評估':'Recorded only','已領取未驗證':'Claimed, unverified','已驗證可接手':'Verified backup','未綁':'No card','已綁':'Bound','已移除':'Removed','開啟':'On','已關閉':'Off','自動續':'Auto-renew','取消期限近':'Cancel-by near','資料過期':'Stale data','用量待更新':'Usage stale','需保活':'Keepalive','保活將到期':'Keepalive due','財務危急':'FINANCIAL RISK','待確認':'Needs check','關自動續':'Turn off renewal','先確認綁卡狀態':'Confirm card status','領接手':'Claim backup','確認結束':'Confirm ended','等重置／先用備援':'Wait reset / use backup','驗證接手（三項勾選）':'Verify backup (3 checks)','補驗證（條款）':'Re-verify terms','補用量快照':'Update usage','先用':'Use first','到期':'Expiry','最晚取消':'Cancel-by','預計扣款':'Charge','週期重置':'Reset','備援覆蓋率（主・L2 已領取）':'Backup coverage (main · L2)','綁卡曝險（確定・依幣別分組）':'Card exposure (confirmed, by currency)','單位個':'','單位條':'','頁尾說明':'v1.3: the catalog holds 146 verified entries (RELEASE-001–009 onward, kept current by scheduled scans); My Resources starts empty with an onboarding guide, demo data loads on demand. Personal records live in this browser localStorage and are never sent to our servers; you may optionally sync them to your own Google Drive.','如：HeyGen Voice Turbo Free':'e.g. HeyGen Voice Turbo Free','如：tts、gpu-inference':'e.g. tts, gpu-inference','已儲存':'Saved','複製內容':'Copy','下載檔案':'Download file','關閉':'Close','詳情':'Details','部分查證原因':'Partially verified: ','掃描現況':'Scan status','最近異動':'Recent changes','回報錯誤／提報新資源':'Report an error / Suggest a resource','類型':'Type','資源名稱／網址':'Resource name / URL','回報錯誤':'Report an error','提報新資源':'Suggest a resource','其他建議':'Other suggestion','產生回報內容':'Compose report','回報說明':'Reports and suggestions are collected via a Tally form and emailed to the Warm Island inbox; required fields and URL format are validated by the form, with spam filtering. The form loads only when you click the button.','開啟回報表單':'Open the report form','關於圖鑑':'About this atlas','說明':'Details','燈號規則說明':'How the status lights work','燈號與旗標說明':'Lamp & flag legend','情境':'Use case','只看免費':'Free only','高CP・付費精選':'High-value paid pick','配音・語音':'Voice & TTS','生成圖片':'AI images','生成影片':'AI video','生成音樂':'AI music','設計・修圖':'Design & photo','影音處理':'Media tools','免費素材':'Free stock media','辦公・效率':'Office & productivity','學習・課程':'Learning & courses','架網站':'Web hosting','雲端運算':'Cloud compute','AI 模型・API':'AI models & APIs','資料庫・儲存':'Databases & storage','寫程式・開發':'Coding & dev tools','生活・查詢':'Life & lookup','主題':'Theme','夜林':'Night','奶油':'Cream','深海':'Ocean','抹茶':'Matcha','暖島工作室':'Warm Island Studio','工作室說明':'This atlas is maintained by Warm Island Studio. More works and news:','工作室首頁':'Studio homepage','工作室社群':'Studio community','奇妙合租日常':'Wonderful Cohabitation Days · 30-Day Chronicle','測試站':'test site','工作室註記':'The studio homepage is under construction (framework only); Cohabitation Days is on a test site for now — links will be updated when the official domain launches.','掃描說明':'Coverage = the approved source list, not the whole web; scan output is published only after approval. The catalog is monitored by a full sweep every 2 days and a light sweep daily; terms changes go through the pending-release gate.','排序':'Sort','預設':'Default','即將截止':'Deadline soonest','最近查證':'Recently verified','最近發現':'Recently found','名稱':'Name','服務':'Services','內容型':'Content','資格計畫':'Eligibility programs','來源清單':'Source list','來源組成':'Source mix','最近全掃':'Last full sweep','最近輕掃':'Last light sweep','目錄最後更新':'Catalog updated','固定網址':'Permanent link','說明提示':'Description (e.g. quota changed, link broken, or a resource and its free plan to suggest)','匯出內容':'Export','匯出說明':'The preview panel blocks automatic downloads, so exports are shown here first: copy the content, or use Download to save the file.','燈號說明':'Lamp legend','旗標說明':'Flags','本期耗盡說明':'Used up this period: resets next cycle (not red)','財務危急說明':'past cancel-by date and auto-charge is on — act now','待確認說明':'card or renewal status unknown','綁卡自動續說明':'card bound / auto-renew on','資料過期說明':'terms not verified for 30+ days','需保活說明':'needs periodic activity to stay alive','紅燈說明':'Red: exhausted / expired / ≤10% left near expiry','黃燈說明':'Yellow: ≤30% left or expires within 30 days','綠燈說明':'Green: plenty left','灰燈說明':'Grey: not claimed / unmarked / ended','燈號分佈':'Lamp distribution','未來30天到期':'Expiring within 30 days','紅燈：耗盡／到期／≤10%':'Red: exhausted / expired / ≤10%','黃燈：≤30% 或 30 天內到期':'Yellow: ≤30% or expires in 30d','綠燈：額度充足':'Green: plenty left','灰燈：未領取／未標／已結束':'Grey: not claimed / unmarked / ended','本期耗盡：等下期重置':'Used up: resets next cycle','已過取消日、會扣款':'past cancel-by, will charge','綁卡／續訂未知':'card / renewal unknown','已綁卡、續訂開':'card bound, renewal on','條款逾 30 天未查證':'terms stale 30d+','要定期活動保活':'needs periodic activity','部分查證':'Partially verified','授權':'License','授權依據':'License basis','需署名':'Attribution','需自架':'Self-hosting','待查':'Not yet verified','歡迎使用我的資源':'Welcome to My Resources','引導步驟':'Three steps: (1) pick a resource in Explore and tap Apply to apply on the official site; (2) come back and use Quick Register — known facts are prefilled; (3) this page then tracks quota, expiry and charge risk for you.','引導本機':'Your records live only in this browser and are never uploaded to our servers; export a backup before switching devices, or connect your own Google Drive to sync.','去逛可用資源':'Browse available resources','載入示範資料':'Load demo data','本期耗盡說明':'Used up this period: resets next cycle (not red)','旗標說明':'Flags','財務危急說明':'past cancel-by date and auto-charge is on — act now','待確認說明':'card or renewal status unknown','綁卡自動續說明':'card bound / auto-renew on','資料過期說明':'terms not verified for 30+ days','需保活說明':'needs periodic activity to stay alive'};
+Object.assign(EN,{'探索資源':'Explore','待辦提醒':'To-do reminders','設定・進階':'Settings · Advanced','＋ 快速新增':'+ Quick add','快速新增':'Quick add','進階統計':'Advanced stats (health · coverage · lamps)','近期需要處理':'Needs attention soon','待辦說明':'In-site reminders are only visible while this page is open; for reminders after you close the site, add items to your calendar when registering, or export all at once in Settings · Advanced.','扣款風險':'Charge risk','備份與資料':'Backup & data','先收藏':'Save for later','提醒我':'Remind me','前往申請':'Apply','直接前往申請':'Apply on official site','已前往申請':'Visited apply page','先看坑':'Check the catches first','快速登記':'Quick register','確認登記':'Confirm registration','先收藏，稍後再說':'Save for later instead','使用方式':'How will you use it?','有期限':'Has an expiry','長期使用':'Long-term use','先記下來':'Just note it down','剩餘量':'Remaining','加進行事曆':'Add to calendar','建立提醒':'Create reminder','記錄已取消':'Record as cancelled','記錄已續訂':'Record as renewed','延後提醒 7 天':'Snooze reminder 7 days','前往使用':'Open service','前往官網':'Official site','只建提醒':'Reminder only','建個人紀錄':'Create personal record','相似資源':'Similar resources','綁卡需求':'Card required?','申請期限':'Application deadline','免費後續訂':'Auto-renew after free period','商用未知':'commercial use unknown','不可商用':'no commercial use','長期免費':'Long-term free','定期免費額度':'Recurring free quota','一次性免費':'One-time free','限時免費試用':'Limited free trial','僅提醒':'Reminder only','進階篩選':'Advanced filters','不用綁卡':'No card needed','可商用':'Commercial use OK','目前沒有需要處理的事項。':'No items need attention right now.','目前沒有紀錄。':'No records yet.'});
 function T(zh){return LANG==='en'?(EN[zh]||zh):zh;}
 function applyI18n(){document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n');if(el.dataset.zh===undefined)el.dataset.zh=el.textContent;el.textContent=(LANG==='en'?(EN[k]||el.dataset.zh):el.dataset.zh);});document.querySelectorAll('[data-i18n-ph]').forEach(function(el){var k=el.getAttribute('data-i18n-ph');if(el.dataset.zhp===undefined)el.dataset.zhp=el.getAttribute('placeholder')||'';el.setAttribute('placeholder',LANG==='en'?(EN[k]||el.dataset.zhp):el.dataset.zhp);});document.getElementById('langBtn').textContent=LANG==='en'?'中文':'EN';fillCatSelects();}
 function showToast(msg){var d=document.getElementById('toast');if(!d)return;d.textContent=msg;d.style.display='block';setTimeout(function(){d.style.display='none';},2600);}
@@ -637,6 +686,26 @@ function isRotten(o){return o.vd?daysAgo(o.vd)>30:o.verified>30;}
 var TAG_ZH={voice:'配音・語音',image:'生成圖片',video:'生成影片',music:'生成音樂',design:'設計・修圖',media:'影音處理',stock:'免費素材',office:'辦公・效率',learn:'學習・課程',hosting:'架網站',cloud:'雲端運算',ai:'AI 模型・API',data:'資料庫・儲存',dev:'寫程式・開發',life:'生活・查詢'};
 function tagLabel(k){return T(TAG_ZH[k]||k);}
 function tagsRow(o){return (o.tags&&o.tags.length)?'<div class="row" style="color:var(--muted);font-size:12px;">🏷 '+o.tags.map(tagLabel).join('・')+'</div>':'';}
+function freeType(o){
+  if(o.tier==='paid')return 'paid';
+  var raw=((o.quota||'')+' '+(o.elig||''));
+  var t2=raw.replace(/非試用|不是試用|免試用/g,'');
+  if(/試用|trial/i.test(t2))return 'trial';
+  if(/每月|每日|每週|每個月|monthly|daily|weekly/i.test(o.quota||''))return 'recurring';
+  if(/一次性|單次|領取一次|one[- ]time/i.test(raw))return 'onetime';
+  if(o.kind2==='content')return '';
+  return 'longterm';
+}
+var FREETYPE_ZH={paid:'高CP・付費精選',trial:'限時免費試用',recurring:'定期免費額度',onetime:'一次性免費',longterm:'長期免費'};
+function freeBadge(o){var ft=freeType(o);if(!ft)return '';return '<span class="ftbadge ft-'+ft+'">'+T(FREETYPE_ZH[ft])+'</span>';}
+function verdictLine(o){
+  if(o.kind2==='content'){var parts=[];if(o.license)parts.push(T('授權')+'：'+esc(o.license));parts.push(o.commercial==='yes'?T('可商用'):o.commercial==='no'?T('不可商用'):T('商用未知'));return parts.join('・');}
+  var q=(LANG==='en'&&o.quotaEn?o.quotaEn:o.quota)||'';
+  var qs=q.length>44?q.slice(0,44)+'…':q;
+  var cd=o.card==='no'?T('不需綁卡'):o.card==='yes'?T('需綁卡'):T('綁卡未知');
+  var cm=o.commercial==='yes'?T('可商用'):o.commercial==='no'?T('不可商用'):T('商用未知');
+  return esc(qs)+'・'+cd+'・'+cm;
+}
 function offerCard(o,mode){
   var cnd=candOf(o.id);
   var dl;
@@ -652,19 +721,30 @@ function offerCard(o,mode){
   else charge=T('預估扣款')+'：'+T('待查證');
   var cancel=o.cancelNote?esc(o.cancelNote):T('待查證');
   var rc=o.renewControl==='self'?T('可自行關閉續訂'):o.renewControl==='cancel-only'?T('僅能取消訂閱'):T('待查證');
+  var visitedChip=(cnd&&cnd.status==='visited')?'<span class="flag">'+T('已前往申請')+'</span>':'';
   var btn='';
   if(mode==='main'){
-    btn='<div style="margin-top:10px;display:flex;gap:8px;">'+(o.url?'<a class="btn small" href="'+o.url+'" target="_blank" rel="noopener">'+T('看官方頁')+'</a>':'<button class="btn small" disabled>'+T('看官方頁')+'</button>')
-      +(o.kind2==='content'?'':(cnd?'<button class="btn small" disabled>'+(cnd.status==='applied'?T('已建立紀錄'):T('已加入（待領取）'))+'</button>':'<button class="btn small gold" style="color:var(--gold);" onclick="claimOffer(\''+o.id+'\')">'+T('加入我的資源')+'</button>'))
-      +'<button class="btn small" onclick="openDetail(\''+o.id+'\')">'+T('詳情')+'</button>'
-      +'</div>';
+    if(o.kind2==='content'){
+      btn='<div class="cardbtns">'+(o.url?'<a class="btn small" href="'+o.url+'" target="_blank" rel="noopener">'+T('前往官網')+'</a>':'')
+        +'<button class="btn small" onclick="openDetail(\''+o.id+'\')">'+T('詳情')+'</button></div>';
+    }else{
+      var saveBtn=cnd?(cnd.status==='applied'?'<button class="btn small" disabled>'+T('已建立紀錄')+'</button>':'<button class="btn small" disabled>'+T('已加入（待領取）')+'</button>')
+        :'<button class="btn small" onclick="claimOffer(\''+o.id+'\')">'+T('先收藏')+'</button>';
+      btn='<div class="cardbtns">'
+        +(o.url?'<button class="btn small gold" style="color:var(--gold);" onclick="goApply(\''+o.id+'\')">'+T('前往申請')+'</button>':'<button class="btn small" disabled>'+T('前往申請')+'</button>')
+        +saveBtn
+        +'<button class="btn small" onclick="openQuickReg(\''+o.id+'\',\'remind\')">'+T('提醒我')+'</button>'
+        +'<button class="btn small" onclick="openDetail(\''+o.id+'\')">'+T('詳情')+'</button>'
+        +'</div>';
+    }
   }
   if(mode!=='main'){
-    btn='<div style="margin-top:10px;"><button class="btn small" onclick="openDetail(\''+o.id+'\')">'+T('詳情')+'</button></div>';
+    btn='<div class="cardbtns"><button class="btn small" onclick="openDetail(\''+o.id+'\')">'+T('詳情')+'</button></div>';
   }
   var licDet=o.kind2==='content'?'<div class="row">'+T('授權依據')+'：'+esc(o.licNote||'待查')+'・'+T('需署名')+'：'+(o.licAttr===true?T('是'):o.licAttr===false?T('否'):T('待查'))+'・'+T('需自架')+'：'+(o.licSelf?T('是'):T('否'))+'</div>':'';
   var row2=o.kind2==='content'?'<div class="row">'+T('授權')+'：'+esc(o.license||'待查')+'</div>'+licDet:'<div class="row">'+charge+'・'+T('取消條件')+'：'+cancel+(o.renewAfter!=='no'?'・'+rc:'')+'</div>';
-  return '<div class="offer"><div class="nm">'+esc(o.name)+'</div>'
+  return '<div class="offer"><div class="nm">'+esc(o.name)+freeBadge(o)+visitedChip+'</div>'
+   +'<div class="verdict">'+verdictLine(o)+'</div>'
    +'<div class="meta">'+catName(o.category)+'・'+o.purpose+'・'+T('發現於')+(o.dd||'')+'・'+T('驗證於')+(o.vd||'')+'（'+vage+T(' 天前')+'）'+stale+(o.partial?' <span class="flag">'+T('部分查證')+'</span>':'')+'</div>'
    +'<div class="quota">'+esc(LANG==='en'&&o.quotaEn?o.quotaEn:o.quota)+(o.tier==='paid'?' <span class="flag" style="color:var(--gold);border-color:var(--gold);">'+T('高CP・付費精選')+'</span>':'')+'</div>'
    +tagsRow(o)
@@ -672,6 +752,7 @@ function offerCard(o,mode){
    +row2
    +btn+'</div>';
 }
+
 function renderScanStatus(){var el=document.getElementById('scanStatus');if(!el||!STATUS_DATA)return;var s=STATUS_DATA;var en=LANG==='en';el.innerHTML=
  '<div class="tl-item"><span>'+T('來源清單')+'</span><span class="d">'+s.sourceList+'・'+s.sourcesTotal+(en?' sources':' 個來源')+'</span></div>'
 +'<div class="tl-item"><span>'+T('來源組成')+'</span><span class="d">'+(en?s.compositionEn:s.composition)+'</span></div>'
@@ -680,11 +761,31 @@ function renderScanStatus(){var el=document.getElementById('scanStatus');if(!el|
 +'<div class="tl-item"><span>'+T('目錄最後更新')+'</span><span class="d">'+s.catalogUpdated+'</span></div>';}
 function renderChangelog(){var el=document.getElementById('changelogList');if(!el||!CHANGELOG_DATA)return;el.innerHTML=CHANGELOG_DATA.entries.slice(0,6).map(function(c){var ti=LANG==='en'&&c.titleEn?c.titleEn:c.title;var de=LANG==='en'&&c.detailEn?c.detailEn:c.detail;return '<div class="tl-item"><span>'+esc(c.date)+'・'+esc(ti)+'</span></div><p class="sub" style="margin:2px 0 8px;">'+esc(de)+'</p>';}).join('');}
 function offerById(id){for(var i=0;i<offers.length;i++)if(offers[i].id===id)return offers[i];return null;}
+function similarOffers(o){
+  var scored=offers.filter(function(x){return x.id!==o.id&&x.category===o.category;}).map(function(x){
+    var sh=0;(o.tags||[]).forEach(function(tg){if((x.tags||[]).indexOf(tg)>=0)sh++;});return {o:x,sh:sh};
+  }).sort(function(a,b){return b.sh-a.sh;});
+  return scored.slice(0,3).map(function(s){return s.o;});
+}
+function pitfallHTML(o){
+  var dl=o.deadline===null?T('申請期限：長期開放'):(''+o.deadline);
+  var ren=o.renewAfter==='yes'?T('免費後自動續訂'):o.renewAfter==='no'?T('無續訂扣款'):T('未知');
+  var cancel=o.cancelNote?esc(o.cancelNote):(o.renewControl==='self'?T('可自行關閉續訂'):o.renewControl==='cancel-only'?T('僅能取消訂閱'):T('未知'));
+  return '<div class="row">'+T('綁卡需求')+'：'+(o.card==='no'?T('不需綁卡'):o.card==='yes'?T('需綁卡'):T('未知'))+'</div>'
+   +'<div class="row">'+T('申請期限')+'：'+dl+'</div>'
+   +'<div class="row">'+T('免費後續訂')+'：'+ren+'</div>'
+   +'<div class="row">'+T('取消條件')+'：'+cancel+'</div>';
+}
 function openDetail(id){var o=offerById(id);if(!o)return;var vage=o.vd?daysAgo(o.vd):o.verified;
   var charge=o.renewAfter==='no'?T('無續訂扣款'):(o.chargeAmt!=null?T('預估扣款')+' '+o.chargeCur+' '+o.chargeAmt+'／月':T('預估扣款')+'：'+T('待查證'));
   var lic=o.kind2==='content'?'<div class="row">'+T('授權')+'：'+esc(o.license||'待查')+'</div><div class="row">'+T('授權依據')+'：'+esc(o.licNote||'待查')+'・'+T('需署名')+'：'+(o.licAttr===true?T('是'):o.licAttr===false?T('否'):T('待查'))+'・'+T('需自架')+'：'+(o.licSelf?T('是'):T('否'))+'</div>':'<div class="row">'+charge+'・'+T('取消條件')+'：'+esc(o.cancelNote||'待查證')+'</div>';
   var part=o.partial?'<div class="row"><span class="flag">'+T('部分查證')+'</span> '+esc(LANG==='en'&&o.partialReasonEn?o.partialReasonEn:(o.partialReason||''))+'</div>':'';
-  document.getElementById('detailBody').innerHTML='<div class="nm" style="font-size:17px;font-weight:700;">'+esc(o.name)+'</div>'
+  var sim=similarOffers(o);
+  var simHTML=sim.length?'<div class="row" style="margin-top:10px;">'+T('相似資源')+'：'+sim.map(function(s){return '<button class="btn small" onclick="openDetail(\''+s.id+'\')">'+esc(s.name)+'</button>';}).join(' ')+'</div>':'';
+  var vb=visitBannerHTML(id);
+  document.getElementById('detailBody').innerHTML=vb
+   +'<div class="nm" style="font-size:17px;font-weight:700;">'+esc(o.name)+freeBadge(o)+'</div>'
+   +'<div class="verdict">'+verdictLine(o)+'</div>'
    +'<div class="meta" style="color:var(--muted);font-size:12px;margin:4px 0;">'+catName(o.category)+'・'+esc(o.purpose)+'・'+T('發現於')+(o.dd||'')+'・'+T('驗證於')+(o.vd||'')+'（'+vage+T(' 天前')+'）</div>'
    +'<div class="quota" style="margin:8px 0;">'+esc(LANG==='en'&&o.quotaEn?o.quotaEn:o.quota)+'</div>'
    +tagsRow(o)
@@ -692,10 +793,20 @@ function openDetail(id){var o=offerById(id);if(!o)return;var vage=o.vd?daysAgo(o
    +'<div class="row">'+T('資格')+'：'+esc(LANG==='en'&&o.eligEn?o.eligEn:o.elig)+'</div>'
    +lic+part
    +'<div class="row" style="margin-top:8px;color:var(--muted);font-size:12px;">'+T('固定網址')+'：'+location.origin+location.pathname+'#resource-'+o.id+'</div>'
-   +'<div style="margin-top:10px;display:flex;gap:8px;">'+(o.url?'<a class="btn small" href="'+o.url+'" target="_blank" rel="noopener">'+T('看官方頁')+'</a>':'')+(o.kind2==='content'?'':'<button class="btn small gold" style="color:var(--gold);" onclick="claimOffer(\''+o.id+'\')">'+T('加入我的資源')+'</button>')+'</div>';
+   +(o.kind2==='content'
+      ?'<div class="cardbtns">'+(o.url?'<a class="btn small" href="'+o.url+'" target="_blank" rel="noopener">'+T('前往官網')+'</a>':'')+'</div>'
+      :'<div class="cardbtns">'
+        +(o.url?'<button class="btn small gold" style="color:var(--gold);" onclick="goApply(\''+o.id+'\')">'+T('直接前往申請')+'</button>':'')
+        +'<button class="btn small" onclick="var p=document.getElementById(\'pitfallBox\');p.style.display=p.style.display===\'none\'?\'block\':\'none\';">'+T('先看坑')+'</button>'
+        +'<button class="btn small" onclick="claimOffer(\''+o.id+'\')">'+T('先收藏')+'</button>'
+        +'<button class="btn small" onclick="closeDetail();openQuickReg(\''+o.id+'\',\'reg\')">'+T('快速登記')+'</button>'
+        +'</div>'
+        +'<div id="pitfallBox" style="display:none;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:10px;">'+pitfallHTML(o)+'</div>')
+   +simHTML;
   document.getElementById('detailModal').style.display='flex';
   if(location.hash!=='#resource-'+id)history.replaceState(null,'','#resource-'+id);
 }
+
 function closeDetail(){document.getElementById('detailModal').style.display='none';history.replaceState(null,'',location.pathname+location.search);}
 window.addEventListener('hashchange',function(){var m=location.hash.match(/#resource-(r\d+)/);if(m)openDetail(m[1]);});
 var TALLY_FORM_ID='rDAZbR';
@@ -748,14 +859,14 @@ function renderCatalog(){
   var eh=document.getElementById('expH'),eg=document.getElementById('expOffers');
   eh.style.display=expd.length?'':'none';eh.textContent=T('已結束（申請已截止）');eg.innerHTML=expd.map(function(o){return offerCard(o,'expired');}).join('');
   renderScanStatus();renderChangelog();
-  renderCandidates();
+  renderCandidates();renderVisitBanner();
 }
 function claimOffer(id){
   var o=offers.filter(function(x){return x.id===id;})[0];if(!o)return;
   if(candOf(id)){renderCatalog();return;}
   var cs=getCands();cs.push({offerId:id,addedAt:new Date().toISOString(),status:'watching',catalogVersion:1});
   saveCands(cs);renderCatalog();
-  alert(LANG==='en'?'Added to your to-claim list. After you finish applying on the official site, use "I applied" in the My Resources tab to create the record — card and renewal facts are recorded from what actually happened, never copied from the listing.':'已加入「待領取」清單（只存在本機）。請先到官方站完成申請，再到「我的資源」頁用「我已申請」建立紀錄 — 綁卡與續訂狀態會依實際情況填，不會從目錄的申請條件推定。');
+  showToast(LANG==='en'?'Saved to your to-claim list. After applying on the official site, come back and tap "I applied" for a 10-second quick registration.':'已先收藏到「待領取」清單；到官網申請完回來點「我已申請」，十秒快速登記。');
 }
 function renderCandidates(){
   var h=document.getElementById('candH'),box=document.getElementById('candList');if(!box)return;
@@ -763,26 +874,384 @@ function renderCandidates(){
   h.style.display=cs.length?'':'none';h.textContent=T('待領取清單');
   box.innerHTML=cs.map(function(cd){
     var o=offers.filter(function(x){return x.id===cd.offerId;})[0];if(!o)return '';
-    var right=cd.status==='applied'?'<span class="sub">'+T('已建立紀錄')+'</span>'
-      :'<button class="btn small gold" style="color:var(--gold);" onclick="appliedCandidate(\''+cd.offerId+'\')">'+T('我已申請')+'</button> <button class="btn small" onclick="skipCandidate(\''+cd.offerId+'\')">'+T('略過')+'</button>';
-    return '<div class="tl-item"><span>'+esc(o.name)+' <span class="sub">（'+catName(o.category)+'）</span></span><span>'+right+'</span></div>';
+    var visited=cd.status==='visited'?'<span class="flag">'+T('已前往申請')+(cd.visitedAt?'・'+cd.visitedAt.slice(0,10):'')+'</span>':'';
+    var hasClaim=claims.some(function(c){return c.sourceOfferId===cd.offerId;});
+    var right=(cd.status==='applied'||hasClaim)?'<span class="sub">'+T('已建立紀錄')+'</span> <button class="btn small" onclick="skipCandidate(\''+cd.offerId+'\')">'+T('略過')+'</button>'
+      :'<button class="btn small gold" style="color:var(--gold);" onclick="openQuickReg(\''+cd.offerId+'\',\'reg\')">'+T('我已申請')+'</button> <button class="btn small" onclick="skipCandidate(\''+cd.offerId+'\')">'+T('略過')+'</button>';
+    return '<div class="tl-item"><span>'+esc(o.name)+' <span class="sub">（'+catName(o.category)+'）</span>'+visited+'</span><span>'+right+'</span></div>';
   }).join('');
 }
-function appliedCandidate(id){
-  var o=offers.filter(function(x){return x.id===id;})[0];if(!o)return;
-  claims.push({id:'c'+Date.now(),name:o.name,category:o.category,purpose:o.purpose,status:'active',kind:'unknown',total:null,remaining:0,unit:'',locked:0,expires:null,reset:'none',resetDate:null,card:'unknown',renew:'unknown',trigger:'renew',chargeAmt:o.chargeAmt,chargeCur:o.chargeCur||'TWD',chargePeriod:'monthly',cancelDate:null,chargeDate:null,primary:false,replName:'',replStatus:'none',verifiedDays:(o.vd?daysAgo(o.vd):o.verified),usageDays:0,keepInterval:o.keepDays||null,keepLast:0,chargeConfirmed:'pending',sourceOfferId:id});
-  var cs=getCands();cs.forEach(function(cd){if(cd.offerId===id)cd.status='applied';});saveCands(cs);
-  save();render();renderCatalog();
-  alert(LANG==='en'?'Resource record created. Card and renewal status are "unknown" — please edit the record with the actual quota, expiry and card facts.':'已建立資源紀錄。綁卡與續訂狀態為「未知」，請編輯這筆補上實際額度、到期日與綁卡情形。');
-}
+
 function skipCandidate(id){saveCands(getCands().filter(function(cd){return cd.offerId!==id;}));renderCatalog();}
 function setTheme(name){document.documentElement.setAttribute('data-theme',name);try{localStorage.setItem('frTheme',name);}catch(e){}
   document.querySelectorAll('.themebar button').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-th')===name);});}
 setTheme((function(){try{return localStorage.getItem('frTheme')||'night';}catch(e){return 'night';}})());
 window.addEventListener('scroll',function(){var b=document.getElementById('toTop');if(b)b.style.display=(window.scrollY>600)?'block':'none';});
+
+// ===== UX v1.3 新增：快速登記／快速新增／一鍵記錄／回站提示／待辦徽章 =====
+function SL(zh,en){return LANG==='en'?en:zh;}
+function isSnoozed(c){return !!(c.snoozeUntil&&daysTo(c.snoozeUntil)>=0);}
+function addDaysStr(base,add){var p=base.split('-');var d=new Date(Date.UTC(+p[0],+p[1]-1,+p[2]+add));return d.toISOString().slice(0,10);}
+function addMonthsStr(base,m){var p=base.split('-');var f=new Date(Date.UTC(+p[0],+p[1]-1+m,1));var dim=new Date(Date.UTC(f.getUTCFullYear(),f.getUTCMonth()+1,0)).getUTCDate();f.setUTCDate(Math.min(+p[2],dim));return f.toISOString().slice(0,10);}
+function claimUrl(c){if(c.url)return c.url;if(c.sourceOfferId){var o=offerById(c.sourceOfferId);if(o)return o.url;}return null;}
+function cdChip(c){
+  var out=[];
+  var d=daysTo(c.expires);
+  if(d!==null){if(d<0)out.push('<span class="cdchip cd-soon">'+SL('已逾期 '+(-d)+' 天','Overdue by '+(-d)+'d')+'</span>');else if(d===0)out.push('<span class="cdchip cd-soon">'+SL('今日到期','Expires today')+'</span>');else out.push('<span class="cdchip '+(d<=7?'cd-soon':d<=30?'cd-near':'cd-ok')+'">'+SL('剩 '+d+' 天到期',d+' days left')+'</span>');}
+  var dc=daysTo(c.cancelDate);
+  if(dc!==null&&dc>=0&&dc<=30)out.push('<span class="cdchip cd-near">'+SL('最晚取消：剩 '+dc+' 天','Cancel-by in '+dc+'d')+'</span>');
+  if(dc!==null&&dc<0)out.push('<span class="cdchip cd-soon">'+SL('已過最晚取消日','Past cancel-by date')+'</span>');
+  var dr=daysTo(c.resetDate);
+  if(dr!==null&&dr>=0&&!c.expires)out.push('<span class="cdchip cd-ok">'+SL('額度 '+dr+' 天後重置','Quota resets in '+dr+'d')+'</span>');
+  return out.join(' ');
+}
+function claimRow(c){
+  var l=lamp(c);
+  var dot=l.k==='red'?'r':l.k==='green'?'g':l.k==='grey'?'gr':'y';
+  var url=claimUrl(c);
+  var fl=flags(c).map(function(f){return '<span class="flag '+f[1]+'">'+T(f[0])+'</span>';}).join('');
+  var rem;
+  if(c.ro)rem=SL('僅提醒到期日','Reminder only — tracks the date');
+  else if(c.kind==='seat')rem=SL('使用中 ','In use ')+c.remaining+'／'+c.total+' '+esc(c.unit);
+  else if(c.total!=null)rem=SL('剩餘 ','Left ')+c.remaining+' '+esc(c.unit)+'（'+pct(c)+'%）';
+  else rem=SL('額度未標','Quota unmarked');
+  var head='<div class="cr-top"><span class="cr-name"><span class="dot '+dot+'"></span>'+esc(c.name)+fl+(c.ro?'<span class="ftbadge">'+T('僅提醒')+'</span>':'')+(c.status==='ended'?'<span class="ftbadge">'+T('已結束')+'</span>':'')+'</span><span>'+cdChip(c)+'</span></div>'
+   +'<div class="cr-meta">'+esc(catName(c.category))+(c.purpose?'・'+esc(c.purpose):'')+'・'+rem+(c.expires?'・'+SL('到期 ','Expires ')+c.expires:'')+(isSnoozed(c)?'・'+SL('提醒延後至 ','Reminder snoozed until ')+c.snoozeUntil:'')+'</div>';
+  var acts='<div class="cr-actions">'
+   +(url?'<a class="btn small gold" style="color:var(--gold);" href="'+url+'" target="_blank" rel="noopener">'+T('前往使用')+'</a>':'');
+  if(c.status==='active'&&!c.ro){
+    acts+='<button class="btn small" onclick="recordCancelled(\''+c.id+'\')">'+T('記錄已取消')+'</button>'
+     +'<button class="btn small" onclick="toggleRenewBox(\''+c.id+'\')">'+T('記錄已續訂')+'</button>'
+     +'<button class="btn small" onclick="snoozeClaim(\''+c.id+'\')">'+T('延後提醒 7 天')+'</button>';
+  }
+  if(c.expires||c.cancelDate)acts+='<button class="btn small" onclick="openCalPicker(\''+c.id+'\')">'+T('加進行事曆')+'</button>';
+  acts+='<button class="btn small" onclick="editClaim(\''+c.id+'\')">'+T('編輯')+'</button>'
+   +'<button class="btn small" onclick="delClaim(\''+c.id+'\')">'+T('刪除')+'</button></div>'
+   +'<div id="renew-'+c.id+'" class="renewbox" style="display:none;"></div>';
+  return '<div class="claimrow">'+head+acts+'</div>';
+}
+function renderSoon(){
+  var el=document.getElementById('soonList');if(!el)return;
+  var items=claims.filter(function(c){return c.status==='active'&&(sortScore(c)>0||chargeRisk(c)==='pending')&&!isSnoozed(c);}).slice();
+  items.sort(function(a,b){return sortScore(b)-sortScore(a);});
+  items=items.slice(0,5);
+  el.innerHTML=items.length?items.map(function(c){
+    return '<div class="alert '+(chargeRisk(c)==='active'&&c.cancelDate&&daysTo(c.cancelDate)<0?'top':'warn')+'"><div class="row1"><span class="name">'+esc(c.name)+'</span><span>'+cdChip(c)+'</span></div><div class="detail">'+SL('到期：','Expires: ')+(c.expires||SL('未設定','not set'))+(chargeRisk(c)!=='none'?'・'+SL('扣款狀態待確認','Charge status needs confirmation'):'')+'</div><button class="btn small gold" style="color:var(--gold);margin-top:8px;" onclick="show(\'todo\')">'+SL('去待辦處理','Open to-dos')+'</button></div>';
+  }).join(''):'<p class="sub">'+T('目前沒有需要處理的事項。')+'</p>';
+}
+function todoCount(){
+  var n=0;
+  claims.forEach(function(c){
+    if(c.status!=='active'||isSnoozed(c))return;
+    var d=daysTo(c.expires),dc=daysTo(c.cancelDate),cr=chargeRisk(c);
+    var fin=cr==='pending'||(cr==='active'&&c.chargeConfirmed==='pending'&&c.chargeDate&&daysTo(c.chargeDate)<0)||(cr==='active'&&dc!==null&&dc<0);
+    if(fin||(d!==null&&d<=7)||(dc!==null&&dc<=7))n++;
+  });
+  return n;
+}
+function updateTodoBadge(){var b=document.getElementById('todoBadge');if(!b)return;var n=todoCount();b.textContent=n;b.style.display=n?'inline-block':'none';}
+function recordCancelled(id){
+  var c=claims.filter(function(x){return x.id===id;})[0];if(!c)return;
+  c.status='ended';save();render();
+  showToast(SL('已記錄為「已取消」（僅更新本機紀錄，不會代你到官網取消訂閱）','Recorded as cancelled (local record only — nothing was cancelled on the official site)'));
+}
+function toggleRenewBox(id){
+  var box=document.getElementById('renew-'+id);if(!box)return;
+  if(box.style.display!=='none'){box.style.display='none';return;}
+  box.innerHTML='<span class="sub">'+SL('續訂後的新到期日（僅更新本機紀錄）：','New expiry after renewal (local record only):')+'</span>'
+   +'<button class="qr-chip" onclick="renewSet(\''+id+'\',1)">'+SL('延一個月','+1 month')+'</button>'
+   +'<button class="qr-chip" onclick="renewSet(\''+id+'\',3)">'+SL('延三個月','+3 months')+'</button>'
+   +'<button class="qr-chip" onclick="renewSet(\''+id+'\',12)">'+SL('延一年','+1 year')+'</button>'
+   +'<input type="date" id="renewDate-'+id+'" style="background:var(--panel2);border:1px solid var(--line);border-radius:7px;color:var(--text);padding:6px 8px;">'
+   +'<button class="qr-chip" onclick="renewSetCustom(\''+id+'\')">'+SL('用自訂日期','Use custom date')+'</button>';
+  box.style.display='flex';
+}
+function applyRenew(c,newExp){
+  if(c.expires&&newExp){var delta=daysTo(newExp)-daysTo(c.expires);if(c.cancelDate)c.cancelDate=addDaysStr(c.cancelDate,delta);if(c.chargeDate)c.chargeDate=addDaysStr(c.chargeDate,delta);}
+  c.expires=newExp;save();render();
+  showToast(SL('已記錄續訂：到期日更新為 '+newExp+'（僅本機紀錄）','Renewal recorded: expiry is now '+newExp+' (local record only)'));
+}
+function renewSet(id,months){
+  var c=claims.filter(function(x){return x.id===id;})[0];if(!c)return;
+  applyRenew(c,addMonthsStr(c.expires||dstr(0),months));
+}
+function renewSetCustom(id){
+  var c=claims.filter(function(x){return x.id===id;})[0];if(!c)return;
+  var v=document.getElementById('renewDate-'+id).value;
+  if(!v){showToast(SL('請先選日期','Pick a date first'));return;}
+  applyRenew(c,v);
+}
+function snoozeClaim(id){
+  var c=claims.filter(function(x){return x.id===id;})[0];if(!c)return;
+  c.snoozeUntil=isSnoozed(c)?addDaysStr(c.snoozeUntil,7):dstr(7);
+  save();render();
+  showToast(SL('提醒已延後 7 天（到期日與扣款日都沒有變動）','Reminder snoozed 7 days (expiry and charge dates unchanged)'));
+}
+function toggleChip(cbId,chipId){
+  var cb=document.getElementById(cbId);cb.checked=!cb.checked;
+  document.getElementById(chipId).classList.toggle('on',cb.checked);
+  renderCatalog();
+}
+function goApply(id){
+  var o=offerById(id);if(!o)return;
+  if(o.url)window.open(o.url,'_blank','noopener');
+  var cs=getCands(),found=null;
+  cs.forEach(function(cd){if(cd.offerId===id)found=cd;});
+  if(!found){found={offerId:id,addedAt:new Date().toISOString(),catalogVersion:1};cs.push(found);}
+  if(found.status!=='applied'){found.status='visited';found.visitedAt=new Date().toISOString();}
+  saveCands(cs);
+  try{localStorage.setItem('frLastVisit',JSON.stringify({id:id,ts:Date.now()}));}catch(e){}
+  renderCatalog();
+  showToast(SL('已開啟官網。這只是「已前往申請」，不代表已申請 — 申請完回來點「快速登記」。','Official site opened. This only marks "visited apply page", not "applied" — after applying, come back and use Quick Register.'));
+}
+function lastVisit(){
+  try{var lv=JSON.parse(localStorage.getItem('frLastVisit')||'null');if(!lv)return null;
+    if(Date.now()-lv.ts>24*3600*1000)return null;
+    if(localStorage.getItem('frVisitDismissed')===lv.id+':'+lv.ts)return null;
+    if(claims.some(function(c){return c.sourceOfferId===lv.id;}))return null;
+    return lv;
+  }catch(e){return null;}
+}
+function visitBannerHTML(forId){
+  var lv=lastVisit();if(!lv)return '';if(forId&&lv.id!==forId)return '';
+  var o=offerById(lv.id);if(!o)return '';
+  return '<div style="border:1px solid var(--gold);border-radius:10px;padding:10px 12px;margin-bottom:10px;">'
+   +SL('剛去申請「','Did you just apply for "')+esc(o.name)+SL('」嗎？申請完可以馬上記下來。','"? Record it now.')
+   +' <button class="btn small gold" style="color:var(--gold);" onclick="openQuickReg(\''+o.id+'\',\'reg\')">'+T('快速登記')+'</button>'
+   +' <button class="btn small" onclick="dismissVisit()">'+T('關閉')+'</button></div>';
+}
+function dismissVisit(){
+  try{var lv=JSON.parse(localStorage.getItem('frLastVisit')||'null');if(lv)localStorage.setItem('frVisitDismissed',lv.id+':'+lv.ts);}catch(e){}
+  var b=document.getElementById('visitBanner');if(b)b.style.display='none';
+}
+function renderVisitBanner(){
+  var b=document.getElementById('visitBanner');if(!b)return;
+  var h=visitBannerHTML(null);
+  b.innerHTML=h;b.style.display=h?'':'none';
+}
+var QR=null;
+function closeQR(){document.getElementById('qrModal').style.display='none';QR=null;}
+function openQuickReg(offerId,mode){
+  var o=offerId?offerById(offerId):null;
+  QR={offerId:offerId||null,mode:mode||'reg',offer:o};
+  renderQR();
+  document.getElementById('qrModal').style.display='flex';
+}
+function qrBaseClaim(name){
+  return {id:'c'+Date.now(),name:name,category:'OTHER',purpose:'',status:'active',kind:'unknown',total:null,remaining:0,unit:'',locked:0,expires:null,reset:'none',resetDate:null,card:'unknown',renew:'unknown',trigger:'none',chargeAmt:null,chargeCur:'TWD',chargePeriod:'monthly',cancelDate:null,chargeDate:null,primary:false,replName:'',replStatus:'none',verifiedDays:0,usageDays:0,keepInterval:null,keepLast:0,chargeConfirmed:'pending'};
+}
+function qrChip(btn,days){
+  var inp=document.getElementById('qrDate');if(inp)inp.value=dstr(days);
+  btn.parentElement.querySelectorAll('.qr-chip').forEach(function(b){b.classList.remove('on');});
+  btn.classList.add('on');
+}
+function qrModeChange(){
+  var m=(document.querySelector('input[name="qrMode"]:checked')||{}).value;
+  var f=document.getElementById('qrDateField');if(f)f.style.display=(m==='term')?'':'none';
+}
+function renderQR(){
+  var o=QR.offer,box=document.getElementById('qrBody');
+  if(QR.mode==='remind'){
+    box.innerHTML='<h3 style="margin:0 0 8px;">'+T('提醒我')+'</h3>'
+     +'<p class="sub">'+SL('只記名稱與到期日，不建立完整台帳。','Name and date only — no full record.')+'</p>'
+     +'<div class="qr-field"><label>'+T('名稱')+'</label><input id="qrName" value="'+(o?esc(o.name):'')+'"></div>'
+     +'<div class="qr-field"><label>'+T('到期日')+'</label><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">'
+     +[7,30,90,365].map(function(n){return '<button class="qr-chip" onclick="qrChip(this,'+n+')">'+n+SL(' 天後',' days later')+'</button>';}).join('')
+     +'</div><input type="date" id="qrDate"></div>'
+     +'<div style="display:flex;gap:8px;margin-top:12px;"><button class="btn gold" style="color:var(--gold);" onclick="qrConfirmRemind()">'+T('建立提醒')+'</button><button class="btn" onclick="closeQR()">'+T('關閉')+'</button></div>';
+    return;
+  }
+  var preMode='long';
+  if(o){if(typeof o.deadline==='number'&&o.deadline>=0)preMode='term';else if(freeType(o)==='recurring')preMode='monthly';}
+  var dateVal=(o&&typeof o.deadline==='number'&&o.deadline>=0)?dstr(o.deadline):'';
+  var cardPre=o?(o.card==='no'?'none':o.card==='yes'?'bound':'unknown'):'unknown';
+  box.innerHTML='<h3 style="margin:0 0 8px;">'+T('快速登記')+(o?'：'+esc(o.name):'')+'</h3>'
+   +(o?'<p class="sub">'+SL('方案額度（目錄查證）：','Plan quota (from catalog): ')+esc(o.quota)+'<br>'+SL('方案額度不等於你目前的剩餘量；剩餘量請依實際情形填寫，可留空。','The plan quota is not your remaining balance — fill in the actual remaining amount, or leave it blank.')+'</p>':'')
+   +'<div class="qr-field"><label>'+T('使用方式')+'</label>'
+   +[['term','有期限'],['long','長期使用'],['monthly','每月重置'],['later','先記下來']].map(function(m){
+      return '<label class="qr-opt"><input type="radio" name="qrMode" value="'+m[0]+'"'+(preMode===m[0]?' checked':'')+' onchange="qrModeChange()">'+T(m[1])+'</label>';
+    }).join('')
+   +'</div>'
+   +'<div class="qr-field" id="qrDateField"><label>'+T('到期日')+'</label><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">'
+   +[7,30,90,365].map(function(n){return '<button class="qr-chip" onclick="qrChip(this,'+n+')">'+n+SL(' 天後',' days later')+'</button>';}).join('')
+   +'</div><input type="date" id="qrDate" value="'+dateVal+'">'
+   +(dateVal?'<p class="sub" style="margin-top:6px;">'+SL('已依目錄期限帶入，可修改。','Prefilled from the catalog deadline — editable.')+'</p>':'')
+   +'</div>'
+   +'<div class="qr-field"><label>'+T('剩餘量')+'（'+SL('可留空','optional')+'）</label><div style="display:flex;gap:8px;flex-wrap:wrap;"><input type="number" id="qrTotal" min="0" step="any" placeholder="'+SL('總額度','Total')+'" style="flex:1;min-width:90px;"><input type="number" id="qrRemain" min="0" step="any" placeholder="'+SL('目前剩餘','Remaining')+'" style="flex:1;min-width:90px;"><input type="text" id="qrUnit" placeholder="'+SL('單位','Unit')+'" style="flex:1;min-width:90px;"></div></div>'
+   +'<div class="qr-field"><label>'+SL('綁卡狀態（依目錄預填，請依實際情形修改）','Card status (prefilled from the catalog — adjust to your actual situation)')+'</label><select id="qrCard">'
+   +'<option value="none"'+(cardPre==='none'?' selected':'')+'>'+T('未綁卡')+'</option><option value="bound"'+(cardPre==='bound'?' selected':'')+'>'+T('已綁卡')+'</option><option value="removed">'+T('已綁卡但已移除')+'</option><option value="unknown"'+(cardPre==='unknown'?' selected':'')+'>'+T('未知')+'</option></select></div>'
+   +'<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;"><button class="btn gold" style="color:var(--gold);" onclick="qrConfirm()">'+T('確認登記')+'</button>'
+   +(o?'<button class="btn" onclick="qrSaveForLater()">'+T('先收藏，稍後再說')+'</button>':'')
+   +'<button class="btn" onclick="closeQR()">'+T('關閉')+'</button></div>';
+  qrModeChange();
+}
+function qrSaveForLater(){if(QR&&QR.offerId)claimOffer(QR.offerId);closeQR();}
+function qrConfirm(){
+  var o=QR.offer;
+  var mode=(document.querySelector('input[name="qrMode"]:checked')||{}).value||'long';
+  if(mode==='later'){qrSaveForLater();return;}
+  var c=qrBaseClaim(o?o.name:'');
+  if(o){c.category=o.category;c.purpose=o.purpose;c.sourceOfferId=o.id;c.verifiedDays=(o.vd?daysAgo(o.vd):o.verified);if(o.keepDays)c.keepInterval=o.keepDays;}
+  var tv=document.getElementById('qrTotal').value,rv=document.getElementById('qrRemain').value;
+  if(tv!==''&&!isNaN(parseFloat(tv))){c.total=parseFloat(tv);c.kind='consumptive';c.remaining=(rv!==''&&!isNaN(parseFloat(rv)))?parseFloat(rv):parseFloat(tv);}
+  else if(rv!==''&&!isNaN(parseFloat(rv))){c.remaining=parseFloat(rv);}
+  c.unit=document.getElementById('qrUnit').value||'';
+  c.card=document.getElementById('qrCard').value;
+  if(mode==='term'){var dv=document.getElementById('qrDate').value;c.expires=dv||null;}
+  if(mode==='monthly'){c.reset='monthly';}
+  claims.push(c);
+  if(QR.offerId){var cs=getCands();cs.forEach(function(cd){if(cd.offerId===QR.offerId)cd.status='applied';});saveCands(cs);}
+  try{localStorage.removeItem('frLastVisit');}catch(e){}
+  save();render();renderCatalog();
+  qrSuccess(c.id);
+}
+function qrConfirmRemind(){
+  var name=document.getElementById('qrName').value.trim();
+  var dv=document.getElementById('qrDate').value;
+  if(!name){showToast(SL('請先填名稱','Enter a name first'));return;}
+  if(!dv){showToast(SL('請先選到期日','Pick a date first'));return;}
+  var c=qrBaseClaim(name);c.ro=1;c.expires=dv;
+  if(QR.offer){c.category=QR.offer.category;c.purpose=QR.offer.purpose;c.sourceOfferId=QR.offer.id;c.url=QR.offer.url;}
+  claims.push(c);save();render();
+  qrSuccess(c.id);
+}
+function qrSuccess(claimId){
+  document.getElementById('qrBody').innerHTML='<h3 style="margin:0 0 8px;">'+SL('已登記 ✓','Registered ✓')+'</h3>'
+   +'<p class="sub">'+SL('要把日期加進行事曆嗎？（關閉網站後，靠行事曆提醒你）','Add the dates to your calendar? (Calendar reminders still reach you when this site is closed.)')+'</p>'
+   +'<div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn gold" style="color:var(--gold);" onclick="openCalPicker(\''+claimId+'\')">'+T('加進行事曆')+'</button>'
+   +'<button class="btn" onclick="closeQR();show(\'led\')">'+SL('完成，去我的資源','Done — go to My Resources')+'</button>'
+   +'<button class="btn" onclick="closeQR()">'+T('關閉')+'</button></div>';
+}
+// ===== 行事曆選擇器：Google／Outlook 連結＋.ics（含 DTEND 與提前 3 天 VALARM） =====
+function icsEsc(s){return String(s==null?'':s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');}
+function icsStamp(){return new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+Z$/,'Z');}
+function nextDayISO(iso){var p=iso.split('-');return new Date(Date.UTC(+p[0],+p[1]-1,+p[2]+1)).toISOString().slice(0,10);}
+function icsVEvent(o){
+  return ['BEGIN:VEVENT','UID:'+o.uid,'DTSTAMP:'+icsStamp(),'DTSTART;VALUE=DATE:'+o.dateISO.replace(/-/g,''),'DTEND;VALUE=DATE:'+nextDayISO(o.dateISO).replace(/-/g,''),'SUMMARY:'+icsEsc(o.title),'DESCRIPTION:'+icsEsc(o.desc),'BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:-P3D','DESCRIPTION:'+icsEsc(o.title),'END:VALARM','END:VEVENT'].join('\r\n');
+}
+function icsDoc(vevents){return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//FR Ledger//ZH-TW'].concat(vevents).concat(['END:VCALENDAR']).join('\r\n');}
+function calEventFor(c,kind){
+  var dateISO=kind==='expiry'?c.expires:c.cancelDate;
+  if(!dateISO)return null;
+  var nature=kind==='expiry'?SL('到期日','Expiry date'):SL('最晚取消日','Cancel-by date');
+  var title=(LANG==='en'?'[Warm Island] ':'[暖島] ')+c.name+' '+(kind==='expiry'?SL('到期','expires'):SL('最晚取消日','cancel-by date'));
+  var desc=c.name+' '+nature+SL('：',': ')+dateISO+'\n'+SL('由暖島資源圖鑑建立','Created by the Warm Island Resource Atlas')+'\nhttps://atlas.warmisland.studio';
+  return {kind:kind,dateISO:dateISO,title:title,desc:desc,nature:nature,uid:'wi-'+c.id+'-'+kind+'-'+dateISO.replace(/-/g,'')+'@atlas.warmisland.studio',md:(+dateISO.slice(5,7))+'/'+(+dateISO.slice(8,10))};
+}
+function gcalURL(ev){
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(ev.title)+'&dates='+ev.dateISO.replace(/-/g,'')+'/'+nextDayISO(ev.dateISO).replace(/-/g,'')+'&details='+encodeURIComponent(ev.desc);
+}
+function outlookURL(ev){
+  return 'https://outlook.live.com/calendar/0/deeplink/compose?path=/calendar/action/compose&rru=addevent&subject='+encodeURIComponent(ev.title)+'&startdt='+ev.dateISO+'&enddt='+nextDayISO(ev.dateISO)+'&allday=true&body='+encodeURIComponent(ev.desc);
+}
+function blobDownload(name,content,type){
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type:type}));a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},800);
+}
+var CALP=null;
+function openCalPicker(id){
+  var c=claims.filter(function(x){return x.id===id;})[0];if(!c)return;
+  var evs=[calEventFor(c,'expiry'),calEventFor(c,'cancel')].filter(Boolean);
+  if(!evs.length){showToast(SL('這筆沒有到期日或最晚取消日可加入行事曆','This record has no expiry or cancel-by date to add'));return;}
+  CALP={claimId:id,events:evs};
+  var h='<h3 style="margin:0 0 8px;">'+T('加進行事曆')+'：'+esc(c.name)+'</h3>'
+   +'<p class="sub">'+SL('選你用的行事曆；開啟連結後，在該行事曆按「儲存」即完成。','Pick your calendar; after the link opens, press Save in that calendar to finish.')+'</p>';
+  evs.forEach(function(ev,i){
+    h+='<div class="cal-ev"><div class="cal-ev-t">'+ev.nature+' '+ev.md+'（'+ev.dateISO+'）</div>'
+     +'<div class="cal-opts">'
+     +'<a class="btn small gold" style="color:var(--gold);" target="_blank" rel="noopener" href="'+gcalURL(ev)+'">'+SL('Google 行事曆','Google Calendar')+'</a>'
+     +'<a class="btn small" target="_blank" rel="noopener" href="'+outlookURL(ev)+'">'+SL('Outlook 行事曆','Outlook Calendar')+'</a>'
+     +'<button class="btn small" onclick="calDownloadICS('+i+')">'+SL('Apple／其他行事曆（.ics）','Apple / other calendar (.ics)')+'</button>'
+     +'</div>'
+     +'<p class="sub" style="margin:6px 0 0;">'+SL('.ics 內含提前 3 天提醒；Google／Outlook 的提醒依你的帳號預設。','The .ics includes a reminder 3 days ahead; Google / Outlook reminders follow your account defaults.')+'</p></div>';
+  });
+  h+='<div><button class="btn small" onclick="calToggleRaw()">'+SL('複製 .ics 內容（備援）','Copy .ics text (fallback)')+'</button></div>'
+   +'<div id="calRaw" style="display:none;margin-top:8px;"><textarea id="calRawText" readonly style="width:100%;height:180px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:12px;"></textarea>'
+   +'<div style="margin-top:8px;"><button class="btn small gold" style="color:var(--gold);" onclick="calCopyRaw()">'+T('複製內容')+'</button></div></div>'
+   +'<div style="margin-top:12px;"><button class="btn" onclick="closeCalPicker()">'+T('關閉')+'</button></div>';
+  document.getElementById('calBody').innerHTML=h;
+  document.getElementById('calModal').style.display='flex';
+}
+function closeCalPicker(){document.getElementById('calModal').style.display='none';}
+function calToggleRaw(){
+  var box=document.getElementById('calRaw');if(!box||!CALP)return;
+  if(box.style.display==='none'){document.getElementById('calRawText').value=icsDoc(CALP.events.map(function(ev){return icsVEvent(ev);}));box.style.display='block';}
+  else box.style.display='none';
+}
+function calCopyRaw(){
+  var ta=document.getElementById('calRawText');if(!ta)return;ta.select();
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(ta.value);else document.execCommand('copy');
+  showToast(LANG==='en'?'Copied':'已複製到剪貼簿');
+}
+function calDownloadICS(i){
+  if(!CALP||!CALP.events[i])return;
+  var ev=CALP.events[i];
+  var c=claims.filter(function(x){return x.id===CALP.claimId;})[0];
+  var fname='warm-island-'+String(c?c.name:'resource').replace(/[\\\/:*?"<>|\s]+/g,'-')+'-'+ev.dateISO+'.ics';
+  blobDownload(fname,icsDoc([icsVEvent(ev)]),'text/calendar');
+  showToast(SL('已下載 .ics（內含提前 3 天提醒），用行事曆 App 開啟即可加入','Downloaded the .ics (3-day-ahead reminder included) — open it with your calendar app'));
+}
+var QA={match:null};
+function openQuickAdd(){
+  QA={match:null};
+  document.getElementById('qaBody').innerHTML='<h3 style="margin:0 0 8px;">'+T('快速新增')+'</h3>'
+   +'<p class="sub">'+SL('貼上你剛申請（或想記下）的資源網址；若圖鑑已有收錄，會自動帶入資料。也可以直接輸入名稱。','Paste the URL of a resource you just applied for (or want to note). If the atlas already lists it, its data is prefilled automatically. You can also just type a name.')+'</p>'
+   +'<div class="qr-field"><input id="qaUrl" placeholder="https://…" oninput="qaCheck()"></div>'
+   +'<div id="qaResult"></div>'
+   +'<div style="margin-top:12px;"><button class="btn" onclick="closeQA()">'+T('關閉')+'</button></div>';
+  document.getElementById('qaModal').style.display='flex';
+  setTimeout(function(){var i=document.getElementById('qaUrl');if(i)i.focus();},50);
+}
+function closeQA(){document.getElementById('qaModal').style.display='none';}
+function qaHost(u){try{return new URL(u).hostname.replace(/^www\./,'');}catch(e){return null;}}
+function qaManualHTML(name){
+  return '<div class="qr-field"><label>'+T('名稱')+'</label><input id="qaName" value="'+esc(name)+'"></div>'
+   +'<div class="qr-field"><label>'+T('到期日')+'（'+SL('只建提醒時必填','required for reminder-only')+'）</label><input type="date" id="qaDate"></div>'
+   +'<div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn gold" style="color:var(--gold);" onclick="qaCreate(false)">'+T('建個人紀錄')+'</button><button class="btn" onclick="qaCreate(true)">'+T('只建提醒')+'</button></div>';
+}
+function qaCheck(){
+  var v=document.getElementById('qaUrl').value.trim();
+  var box=document.getElementById('qaResult');QA.match=null;
+  if(!v){box.innerHTML='';return;}
+  var host=qaHost(v);
+  if(host){
+    var hit=offers.filter(function(o){return o.url&&qaHost(o.url)===host;})[0];
+    if(hit){QA.match=hit;
+      box.innerHTML='<div class="claimrow"><div class="cr-name">'+esc(hit.name)+'</div><div class="cr-meta">'+SL('圖鑑已有收錄，資料可自動帶入。','Already in the atlas — its data can be prefilled.')+'</div><div class="cr-actions"><button class="btn small gold" style="color:var(--gold);" onclick="closeQA();openQuickReg(\''+hit.id+'\',\'reg\')">'+T('快速登記')+'</button><button class="btn small" onclick="closeQA();openQuickReg(\''+hit.id+'\',\'remind\')">'+T('只建提醒')+'</button></div></div>';
+      return;
+    }
+    box.innerHTML=qaManualHTML(host);return;
+  }
+  box.innerHTML=qaManualHTML(v);
+}
+function qaCreate(remindOnly){
+  var nameEl=document.getElementById('qaName');
+  var name=nameEl?(nameEl.value||'').trim():'';
+  if(!name){showToast(SL('請先填名稱','Enter a name first'));return;}
+  var dv=document.getElementById('qaDate').value;
+  if(remindOnly&&!dv){showToast(SL('只建提醒需要先選到期日','Reminder-only needs a date first'));return;}
+  var c=qrBaseClaim(name);
+  var v=document.getElementById('qaUrl').value.trim();
+  if(qaHost(v))c.url=v;
+  if(dv)c.expires=dv;
+  if(remindOnly)c.ro=1;
+  claims.push(c);save();render();closeQA();
+  showToast(remindOnly?SL('提醒已建立','Reminder created'):SL('個人紀錄已建立','Personal record created'));
+  show('led');
+}
+
 load();applyI18n();render();renderCatalog();
 
 </script>
+<div id="qrModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:100;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 0;">
+  <div class="modalbox"><div id="qrBody"></div></div>
+</div>
+<div id="qaModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:100;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 0;">
+  <div class="modalbox"><div id="qaBody"></div></div>
+</div>
+<div id="calModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:101;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 0;">
+  <div class="modalbox"><div id="calBody"></div></div>
+</div>
 <div id="detailModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:99;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 0;">
   <div style="background:var(--panel);border:1px solid #3a4438;border-radius:12px;padding:16px;width:min(680px,92vw);">
     <div id="detailBody"></div>
